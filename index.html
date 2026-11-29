@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trusted Tradies – Independent builder checks</title>
+<meta name="description" content="Independent pre-contract checks on Western Cape builders: NHBRC, CIDB and CIPC registrations, track record and a line-by-line quote review, before you sign.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a site inspector's plain, careful word; serious, local, no hype
+   IDEA: the inspector's clipboard: drawing paper, title block, pencil ticks, a rubber stamp
+   PICTURE: the stamped report card with hand-marked checklist and a drawing title block
+   COLOUR and TYPE: slate teal, concrete, pencil ink, hi-vis accent, blueprint line work; Barlow Condensed + Public Sans + Plex Mono
+   LAYOUT: gridded hero, ruled checklist sections, an honest limits section, one-column order form, full terms at the foot */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121716);--ink:light-dark(#16211f,#e9eeec);--mute:light-dark(#4b5654,#a7b2af);
+--brand:light-dark(#0F3D3E,#8fcfc8);--btn:light-dark(#0F3D3E,#2a6b67);--conc:light-dark(#EEEDEA,#1b2120);
+--line:light-dark(#d3d6d3,#2f3836);--card:light-dark(#ffffff,#171d1c);--grid:light-dark(#e4ebf1,#1d2629);
+--bp:light-dark(#1E4466,#8fb4d6);--hv:#E8590C;--ok:light-dark(#1F7A45,#6fcf97);--warn:light-dark(#9A6400,#e3b04b);--bad:light-dark(#A8321F,#f08a77);--field:light-dark(#ffffff,#0e1312)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Public Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1.05;text-wrap:balance;margin:0;color:var(--brand)}
+h1{font-size:clamp(42px,6.2vw,72px);font-weight:600;letter-spacing:-.5px;line-height:.98}
+h2{font-size:clamp(30px,3.8vw,42px);font-weight:600}
+h3{font-size:22px;font-weight:600;line-height:1.15}
+p{margin:0}a{color:inherit}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wrap{max-width:1160px;margin:0 auto}
+.band{padding:clamp(40px,5.5vw,80px) max(5vw,16px)}
+.intro{max-width:44em;color:var(--mute);margin-top:12px;font-size:17px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.wm{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;color:var(--brand);text-decoration:none;line-height:1;display:inline-block;padding-top:6px}
+.ii{position:relative;display:inline-block}
+.ii svg{position:absolute;left:50%;top:-5px;transform:translateX(-50%)}
+.navlinks{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.navlinks a{text-decoration:none;font-weight:500;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;border:2px solid var(--btn);background:var(--btn);color:#fff;font:600 16px 'Public Sans',sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--brand);border-color:var(--brand)}
+nav .btn{min-height:44px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--hv);outline-offset:2px}
+.hero{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.ul{position:relative;display:inline-block;white-space:nowrap}
+.ul svg{position:absolute;left:-2px;bottom:-8px;width:104%;height:14px}
+.lead{font-size:18.5px;margin:22px 0 28px;max-width:31em;color:var(--mute)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.dim{display:block;margin-top:22px;max-width:440px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px 22px 16px;margin-top:56px;max-width:480px;justify-self:end;width:100%;box-shadow:0 1px 0 var(--line),0 18px 40px -22px rgba(15,61,62,.35);transform:rotate(-1.2deg)}
+.tb{border:1.5px solid var(--ink);font-size:12.5px;margin-bottom:14px}
+.tb .r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.7fr)}
+.tb .r>div{padding:6px 8px;border-right:1px solid var(--ink)}.tb .r>div:last-child{border-right:0}
+.tb .r+.r{border-top:1px solid var(--ink)}
+.tb small{display:block;font:500 10px 'Public Sans',sans-serif;color:var(--mute);letter-spacing:.3px}
+.ck{list-style:none;margin:0;padding:0}
+.ck li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.ck li:last-child{border-bottom:0}
+.bx{width:24px;height:24px;border:1.6px solid var(--ink);border-radius:2px;flex:none;position:relative;background:var(--card)}
+.bx svg{position:absolute;left:-3px;top:-7px}
+.lb{margin-left:auto;font:600 15px 'Barlow Condensed',sans-serif;letter-spacing:.7px}
+.stamp{position:absolute;right:-26px;top:-58px;width:112px;transform:rotate(-11deg);pointer-events:none}
+.sample{font-size:12.5px;color:var(--mute);margin-top:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:34px;padding-top:20px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--ink)}
+.facts span{display:inline-flex;align-items:center;gap:9px}
+.facts svg{flex:none}
+.checks{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;border-top:2px solid var(--ink)}
+.checks li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.checks p{color:var(--mute);margin-top:6px;font-size:15.5px}
+.conc{background:var(--conc)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:34px}
+.steps .n{font:500 13px 'IBM Plex Mono',monospace;color:var(--bp);border-bottom:1px solid var(--bp);display:inline-block;padding-bottom:2px;margin-bottom:12px}
+.steps p{color:var(--mute);margin-top:8px}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:34px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.price.best{border:2px solid var(--brand)}
+.amt{font:600 46px 'Barlow Condensed',sans-serif;color:var(--brand);white-space:nowrap;line-height:1}
+.amt span{font:500 15px 'Public Sans',sans-serif;color:var(--mute)}
+.price ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.price li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.price .btn{margin-top:auto}
+.isnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:30px}
+.isnt h3{margin-bottom:12px}
+.isnt ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink)}
+.isnt .no li::marker{color:var(--bad)}
+.isnt .yes li::marker{color:var(--ok)}
+.flags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:26px;padding:0;list-style:none}
+.flags li{padding:14px 0 14px 36px;border-bottom:1px solid var(--line);position:relative}
+.flags li::before{content:"!";position:absolute;left:0;top:14px;width:24px;height:24px;border:1.6px solid var(--hv);color:var(--hv);font:700 15px/21px 'Barlow Condensed',sans-serif;text-align:center;border-radius:2px}
+form{margin-top:30px;display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:flex;flex-direction:column;justify-content:flex-end;gap:7px;font-weight:600;font-size:15px}
+label .opt{display:inline}
+.choice,.accept{flex-direction:row!important;justify-content:flex-start!important}
+.orderwrap{display:grid;grid-template-columns:minmax(0,660px) minmax(0,1fr);gap:56px;align-items:start}
+.summary{position:sticky;top:92px;margin-top:30px;background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:22px}
+.summary h3{font-size:20px;color:var(--ink);margin-bottom:4px}
+.summary .amt{font-size:40px;margin:6px 0 14px}
+.summary ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;color:var(--mute)}
+.summary .indep{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--mute)}
+.opt{font-weight:400;color:var(--mute)}
+input,select,textarea{font:16px 'Public Sans',sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:4px;min-height:48px;padding:10px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font-weight:600;font-size:15px;margin-bottom:6px}
+.choice{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:4px;padding:14px;font-weight:500;cursor:pointer}
+.choice input,.accept input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--btn)}
+.choice:has(input:checked){border-color:var(--brand);background:var(--conc)}
+.keypts{border:2px solid var(--ink);border-radius:4px;padding:18px 20px;background:var(--conc)}
+.keypts h3{font-size:21px;color:var(--ink);margin-bottom:10px}
+.keypts ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px}
+.accept{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.err{color:var(--bad);font-size:14.5px;font-weight:600;min-height:1em}
+#done{display:none;max-width:660px;margin-top:30px;border:2px solid var(--brand);border-radius:6px;padding:24px;gap:14px}
+#done.show{display:grid}
+#summary{white-space:pre-wrap;background:var(--conc);border-radius:4px;padding:14px;font:13.5px/1.5 'IBM Plex Mono',monospace;overflow-x:auto}
+.donebtns{display:flex;gap:10px;flex-wrap:wrap}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:600;cursor:pointer;font-size:17px;min-height:28px}
+details>p{color:var(--mute);margin-top:10px;max-width:48em}
+.legal{max-width:820px}
+.legal>details{border:0;padding:0}
+.legal>details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-top:1.5px solid var(--ink)}
+.legal>details>summary::-webkit-details-marker{display:none}
+.legal>details>summary h2{font-size:clamp(26px,3vw,34px)}
+.legal>details>summary::after{content:'Read';font:600 14px 'Public Sans',sans-serif;color:var(--brand);border:1.5px solid var(--brand);border-radius:4px;padding:8px 14px;flex:none}
+.legal>details[open]>summary::after{content:'Close'}
+.legal h3{font-size:21px;margin:26px 0 8px}
+.legal p,.legal li{color:var(--ink);font-size:15.5px}
+.legal p{margin:0 0 10px}.legal ul{margin:0 0 10px;padding-left:22px}
+.cfg.missing{background:#fde7d9;color:#7a2e05;padding:0 4px;border-radius:2px;font-style:normal}
+footer{background:#0F3D3E;color:#d6e3e1;font-size:14.5px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+footer a{color:#fff}
+footer .wm{color:#fff;font-size:26px}
+footer .fcontact{justify-self:end;text-align:right}
+footer .flabel{color:#9fc1bd;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+footer .fcontact p{margin:0}
+footer .legal{grid-column:1/-1;margin:8px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;line-height:1.55;color:#8fb0ac}
+@media(max-width:880px){footer .fcontact{justify-self:start;text-align:left}}
+footer dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+footer dt{color:#9fc1bd}footer dd{margin:0}
+@media(max-width:880px){.orderwrap{grid-template-columns:minmax(0,1fr)}.summary{position:static}.card{transform:none;justify-self:center;margin-top:40px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.card{max-width:520px}.steps{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#checklist .wrap{grid-template-columns:minmax(0,1fr)!important}.navlinks a:not(.btn){display:none}.checks,.prices,.flags,.row2,.isnt{grid-template-columns:minmax(0,1fr)}.stamp{width:84px;right:-8px;top:-58px}.ul{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.stamp{animation:thunk .5s cubic-bezier(.2,.9,.3,1.3) .6s both}@keyframes thunk{from{opacity:0;transform:rotate(-11deg) scale(1.5)}to{opacity:1;transform:rotate(-11deg) scale(1)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="vial" viewBox="0 0 22 10"><rect x="1" y="1.5" width="20" height="7" rx="3.5" fill="#fff" stroke="currentColor" stroke-width="1.6"/><line x1="7.5" y1="2.5" x2="7.5" y2="7.5" stroke="currentColor" stroke-width="1"/><line x1="14.5" y1="2.5" x2="14.5" y2="7.5" stroke="currentColor" stroke-width="1"/><circle cx="11" cy="5" r="2.3" fill="#E8590C"/></symbol>
+    <symbol id="tick" viewBox="0 0 28 28"><path d="M5 15 C7.5 16.5 9.5 19.5 11 22.5 C14 14 18.5 8 25 3.5" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="wave" viewBox="0 0 28 28"><path d="M6 17 C9 14.5 12 18.5 15 16 S 20 14 23 16.5" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="cross" viewBox="0 0 28 28"><path d="M7 9 C11 13 15 17.5 21.5 23 M21 9.5 C17 13.5 12 18 7.5 22.5" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<nav><div class="wrap">
+  <a class="wm" href="#top" aria-label="Trusted Tradies home">Trusted Trad<span class="ii">ı<svg width="22" height="10" style="color:var(--brand)" aria-hidden="true"><use href="#vial"/></svg></span>es</a>
+  <div class="navlinks">
+    <a href="#checks">What we check</a><a href="#pricing">Pricing</a><a href="#limits">What it isn't</a><a href="#checklist">Free checklist</a>
+    <a class="btn" href="#order">Order a check</a>
+  </div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Check your builder <span class="ul">before you sign.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C40 4, 80 11, 120 7 S 180 4, 198 8" stroke="#E8590C" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg></span></h1>
+    <p class="lead">We look up the contractor's registrations, company and track record, and read the quote line by line. You get a plain report on what to sort out before the deposit leaves your account.</p>
+    <div class="ctas"><a class="btn" href="#order">Order a Trust Check</a><a class="btn alt" href="#checks">See what we check</a></div>
+    <div class="facts">
+      <span><svg width="22" height="22" style="color:var(--ok)" aria-hidden="true"><use href="#tick"/></svg>No money from contractors, ever</span>
+      <span><svg width="22" height="22" style="color:var(--ok)" aria-hidden="true"><use href="#tick"/></svg>Report on your WhatsApp</span>
+      <span><svg width="22" height="22" style="color:var(--ok)" aria-hidden="true"><use href="#tick"/></svg>From R495 per contractor</span>
+    </div>
+    <svg class="dim" viewBox="0 0 440 34" role="img" aria-label="Turnaround: 2 working days from order to report">
+      <g stroke="var(--bp)" stroke-width="1"><line x1="4" y1="4" x2="4" y2="28"/><line x1="436" y1="4" x2="436" y2="28"/><line x1="4" y1="16" x2="436" y2="16"/></g>
+      <g stroke="var(--bp)" stroke-width="1.5"><line x1="0" y1="20" x2="8" y2="12"/><line x1="432" y1="20" x2="440" y2="12"/></g>
+      <rect x="96" y="7" width="248" height="18" fill="var(--bg)"/>
+      <text x="220" y="20.5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="13" letter-spacing="1.3" fill="var(--bp)">ORDER TO REPORT: 2 WORKING DAYS</text>
+    </svg>
+  </div>
+  <div class="card" role="img" aria-label="Sample Trust Check report: a drawing-style title block and checklist with NHBRC rated green, reviews amber and deposit terms red, stamped as an independent check">
+    <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><path id="arc" d="M60 60 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"/></defs>
+      <g filter="url(#ink)" opacity=".85" style="color:var(--brand)">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="12.5" fill="currentColor" letter-spacing="1.6"><textPath href="#arc">INDEPENDENT · TRUST CHECK · CAPE TOWN ·</textPath></text>
+        <rect x="40" y="53" width="40" height="14" rx="7" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="60" cy="60" r="4" fill="currentColor"/>
+      </g>
+    </svg>
+    <div class="tb mono">
+      <div class="r"><div><small>Project</small>Second-storey extension</div><div><small>Suburb</small>Durbanville</div><div><small>Rev</small>A</div></div>
+      <div class="r"><div><small>Report no.</small>TC-2026-0142</div><div><small>Checked</small>25 Nov 2026</div><div><small>Result</small><span style="color:var(--warn);font-weight:500">AMBER</span></div></div>
+    </div>
+    <ul class="ck">
+      <li><span class="bx"><svg width="30" height="30" style="color:var(--ok)"><use href="#tick"/></svg></span>NHBRC registration<span class="lb" style="color:var(--ok)">GREEN</span></li>
+      <li><span class="bx"><svg width="30" height="30" style="color:var(--ok)"><use href="#tick"/></svg></span>CIDB grading<span class="lb" style="color:var(--ok)">GREEN</span></li>
+      <li><span class="bx"><svg width="30" height="30" style="color:var(--warn)"><use href="#wave"/></svg></span>Reviews and complaints<span class="lb" style="color:var(--warn)">AMBER</span></li>
+      <li><span class="bx"><svg width="30" height="30" style="color:var(--bad)"><use href="#cross"/></svg></span>Deposit terms<span class="lb" style="color:var(--bad)">RED</span></li>
+    </ul>
+    <p class="sample">Sample report. The contractor and findings are invented.</p>
+  </div>
+</div></header>
+
+<section class="band" id="checks"><div class="wrap">
+  <h2>What a Trust Check covers</h2>
+  <p class="intro">Every check is done by a person against the official registers and the public record, then written up in plain language. We tell you what we found, where we found it, and what we assumed.</p>
+  <ul class="checks">
+    <li><svg width="30" height="30" style="color:var(--brand)" aria-hidden="true"><use href="#tick"/></svg><div><h3>NHBRC home builder status</h3><p>Is the builder registered and current? The law requires it for anyone in the business of building new homes.</p></div></li>
+    <li><svg width="30" height="30" style="color:var(--brand)" aria-hidden="true"><use href="#tick"/></svg><div><h3>CIDB grading</h3><p>Grade, class of work and expiry date on the Register of Contractors, where the contractor is registered.</p></div></li>
+    <li><svg width="30" height="30" style="color:var(--brand)" aria-hidden="true"><use href="#tick"/></svg><div><h3>CIPC company status</h3><p>Is the company on the quote registered and in business, and does the name match the paperwork and bank details?</p></div></li>
+    <li><svg width="30" height="30" style="color:var(--brand)" aria-hidden="true"><use href="#tick"/></svg><div><h3>Trade registrations</h3><p>Electricians, plumbers and gas installers need their own registrations to issue a Certificate of Compliance. We check the ones your job needs.</p></div></li>
+    <li><svg width="30" height="30" style="color:var(--brand)" aria-hidden="true"><use href="#tick"/></svg><div><h3>Track record</h3><p>Google, HelloPeter, Facebook and the news, summarised fairly as patterns, not one-off rants.</p></div></li>
+    <li><svg width="30" height="30" style="color:var(--brand)" aria-hidden="true"><use href="#tick"/></svg><div><h3>Quote and terms</h3><p>Deposit, payment stages, retention, exclusions, allowances, variations and the completion date, read line by line.</p></div></li>
+  </ul>
+</div></section>
+
+<section class="band conc"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div><span class="n">01 · ORDER</span><h3>Send the details and the quote</h3><p>Fill in the form with the contractor's name and, if you have it, their company registration number. Attach the quote and pay online.</p></div>
+    <div><span class="n">02 · CHECK</span><h3>We do the checks</h3><p>We search the registers and the public record, and go through the quote against how building work is normally priced and staged.</p></div>
+    <div><span class="n">03 · REPORT</span><h3>You get the report</h3><p>A branded PDF on your WhatsApp, with a copy by email, within 2 working days: the summary up front, every item rated, the source for each finding, and the questions to ask before you sign.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+  <h2>Pricing</h2>
+  <p class="intro">A once-off fee per contractor, paid online by card or instant EFT. No VAT is charged. Comparing two or three builders? Each one is a separate check.</p>
+  <div class="prices">
+    <div class="price">
+      <h3>Background Check</h3>
+      <div class="amt">R495 <span>per contractor</span></div>
+      <ul>
+        <li><svg width="22" height="22" style="color:var(--ok)" aria-hidden="true"><use href="#tick"/></svg>NHBRC, CIDB and CIPC status</li>
+        <li><svg width="22" height="22" style="color:var(--ok)" aria-hidden="true"><use href="#tick"/></svg>Trade registrations for your job</li>
+        <li><svg width="22" height="22" style="color:var(--ok)" aria-hidden="true"><use href="#tick"/></svg>Track record summary</li>
+        <li><svg width="22" height="22" style="color:var(--ok)" aria-hidden="true"><use href="#tick"/></svg>Questions to ask before signing</li>
+      </ul>
+      <a class="btn alt" href="#order" data-pkg="background">Choose Background Check</a>
+    </div>
+    <div class="price best">
+      <h3>Full Trust Check</h3>
+      <div class="amt">R995 <span>per contractor</span></div>
+      <ul>
+        <li><svg width="22" height="22" style="color:var(--ok)" aria-hidden="true"><use href="#tick"/></svg>Everything in the Background Check</li>
+        <li><svg width="22" height="22" style="color:var(--ok)" aria-hidden="true"><use href="#tick"/></svg>Line-by-line quote and terms review</li>
+        <li><svg width="22" height="22" style="color:var(--ok)" aria-hidden="true"><use href="#tick"/></svg>Deposit and payment schedule check</li>
+        <li><svg width="22" height="22" style="color:var(--ok)" aria-hidden="true"><use href="#tick"/></svg>Reference-call script for past clients</li>
+      </ul>
+      <a class="btn" href="#order" data-pkg="full">Choose Full Trust Check</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band conc" id="limits"><div class="wrap">
+  <h2>What a Trust Check is, and what it isn't</h2>
+  <p class="intro">We'd rather be clear now than disappoint you later. A Trust Check helps you go in with your eyes open. It can't make a contractor finish the job.</p>
+  <div class="isnt">
+    <div class="yes"><h3>It is</h3><ul>
+      <li>A check of public registers and records on the day we do it</li>
+      <li>A review of the quote and terms against normal practice</li>
+      <li>Our honest judgement, with the assumptions we made spelled out</li>
+      <li>A list of things to sort out before you sign</li>
+    </ul></div>
+    <div class="no"><h3>It isn't</h3><ul>
+      <li>A guarantee that the contractor will finish, keep to the price or do good work</li>
+      <li>An inspection of the site, the work or the plans</li>
+      <li>Legal, engineering or financial advice, or a valuation</li>
+      <li>A recommendation or endorsement of any contractor</li>
+    </ul></div>
+  </div>
+  <p class="intro" style="margin-top:26px">If a contractor takes a deposit and doesn't finish, that's between you and the contractor. Our liability is limited to the fee you paid for the check. The full details are in our <a href="#terms">Terms of Service</a>.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Warning signs we look for</h2>
+  <ul class="flags">
+    <li>A large deposit up front, before any materials are on site</li>
+    <li>The quote is from a person or trading name, not the registered company</li>
+    <li>No NHBRC registration on a new-build home</li>
+    <li>Lump sums with no breakdown, or big "provisional" allowances</li>
+    <li>No written contract, or a contract with no payment milestones</li>
+    <li>Nobody named as responsible for plans, approvals or compliance certificates</li>
+  </ul>
+</div></section>
+
+<section class="band conc" id="checklist"><div class="wrap" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center">
+  <div>
+    <h2>Free: 7 checks before you pay a builder a deposit</h2>
+    <p class="intro">The checks we'd do ourselves, on one printable page: is the company real, is the deposit too big, who signs off the electrics, and four more that most people skip.</p>
+    <div class="ctas" style="margin-top:22px"><a class="btn" href="7-checks.pdf" target="_blank" rel="noopener">Download the checklist (PDF)</a><a class="btn alt" href="#order">Or have us check it</a></div>
+  </div>
+  <ul class="ck" style="border:1.5px solid var(--ink);padding:10px 18px;background:var(--card)">
+    <li><span class="bx"><svg width="30" height="30" style="color:var(--ok)"><use href="#tick"/></svg></span>Is the company real and registered?</li>
+    <li><span class="bx"><svg width="30" height="30" style="color:var(--ok)"><use href="#tick"/></svg></span>Is the deposit too big?</li>
+    <li><span class="bx"></span><span style="color:var(--mute)">+ 5 more checks most people skip</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="order"><div class="wrap">
+  <h2>Order a Trust Check</h2>
+  <p class="intro">Tell us about the contractor and your job. After you submit, you'll go straight to secure payment, and we'll start as soon as it clears.</p>
+  <div class="orderwrap"><div>
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>Which check?</legend>
+      <label class="choice"><input type="radio" name="pkg" value="Full Trust Check (R995)" id="pkg-full" checked> <span>Full Trust Check, R995<br><span class="opt">Background checks plus a full quote and terms review</span></span></label>
+      <label class="choice"><input type="radio" name="pkg" value="Background Check (R495)" id="pkg-background"> <span>Background Check, R495<br><span class="opt">Registrations, company status and track record</span></span></label>
+    </fieldset>
+    <div class="row2">
+      <label for="name">Your name<input id="name" autocomplete="name" required></label>
+      <label for="phone"><span>Mobile number <span class="opt">· for your report on WhatsApp</span></span><input id="phone" type="tel" autocomplete="tel" required></label>
+    </div>
+    <div class="row2">
+      <label for="email">Email<input id="email" type="email" autocomplete="email" required></label>
+      <label for="suburb">Suburb of the job<input id="suburb" required></label>
+    </div>
+    <label for="contractor">Contractor's name, as on the quote<input id="contractor" required></label>
+    <div class="row2">
+      <label for="reg"><span>Company reg. no. <span class="opt">· optional</span></span><input id="reg" placeholder="2015/123456/07"></label>
+      <label for="value"><span>Quote value <span class="opt">· optional</span></span><input id="value" inputmode="numeric" placeholder="R450 000"></label>
+    </div>
+    <div class="row2">
+      <label for="job">Type of job<select id="job" required>
+        <option value="">Choose one</option><option>New home</option><option>Extension or second storey</option><option>Renovation or alterations</option><option>Roofing or waterproofing</option><option>Electrical</option><option>Plumbing</option><option>Other</option>
+      </select></label>
+      <label for="when">When do you plan to sign?<select id="when">
+        <option>This week</option><option selected>Within a month</option><option>Just comparing quotes</option>
+      </select></label>
+    </div>
+    <label for="notes"><span>Anything worrying you? <span class="opt">· optional</span></span><textarea id="notes"></textarea></label>
+
+    <div class="keypts" id="keypts">
+      <h3>Before you pay, read these points</h3>
+      <ol>
+        <li><strong>A Trust Check is not a guarantee.</strong> It reports what public records and your quote show on the day we check, together with our professional judgement and some reasonable assumptions. It can't predict how your project will turn out.</li>
+        <li><strong>We are not responsible for what the contractor does.</strong> If the contractor takes a deposit and doesn't finish, overcharges, does poor work or disappears, that is between you and the contractor.</li>
+        <li><strong>Our liability is limited to the fee you paid</strong> for the check, except where the law doesn't allow that limit.</li>
+        <li><strong>The report is for your use only.</strong> Don't publish it online or share it with the contractor.</li>
+        <li><strong>We start as soon as you pay</strong>, so the 7-day cooling-off right doesn't apply. You still get a full refund if we haven't started, if we decline your order, or if we don't deliver within 5 working days.</li>
+      </ol>
+      <label class="accept" for="accept"><input type="checkbox" id="accept" required> <span>I have read and accept these points and the <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Notice</a> (version <span class="tv"></span>).</span></label>
+    </div>
+
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Continue to payment</button>
+  </form>
+  <div id="done" aria-live="polite">
+    <h3>Your request is ready</h3>
+    <p>Online payment isn't connected on this preview page yet. Copy your request and send it, with the quote attached, to <strong class="email-text"></strong>.</p>
+    <div id="summary"></div>
+    <div class="donebtns">
+      <button class="btn" type="button" id="copy">Copy request</button>
+      <a class="btn alt" id="mail" href="#">Open in email</a>
+    </div>
+    <p class="opt" id="copied"></p>
+  </div>
+  </div>
+  <aside class="summary" aria-live="polite">
+    <h3 id="sumName">Full Trust Check</h3>
+    <div class="amt" id="sumAmt">R995 <span>per contractor</span></div>
+    <ol>
+      <li>Fill in this form and attach the quote</li>
+      <li>Pay securely by card or instant EFT</li>
+      <li>Get your report on WhatsApp, with a copy by email, within 2 working days</li>
+    </ol>
+    <p class="indep">We don't take payment from contractors, and we never contact them about your check.</p>
+  </aside>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <div style="margin-top:18px;max-width:840px">
+    <details><summary>Do you recommend builders or blacklist them?</summary><p>No. We report facts from official registers and the public record, each with its source, and point out anything worth asking about. The decision stays yours.</p></details>
+    <details><summary>What happens if the builder doesn't finish the job?</summary><p>That's a matter between you and the builder. A Trust Check lowers your risk by flagging problems before you sign, but it can't guarantee the outcome. See section 5 of our Terms.</p></details>
+    <details><summary>Is this an inspection or legal advice?</summary><p>No. It's a background and paperwork review. For contract disputes, speak to an attorney; for structural questions, a registered engineer.</p></details>
+    <details><summary>Does the contractor find out?</summary><p>No. We only use public sources and don't contact the contractor. The Full Trust Check includes questions and a reference-call script for you to use yourself.</p></details>
+    <details><summary>Aren't online reviews mostly from unhappy customers?</summary><p>Often, yes. People are much more likely to post after a bad experience than a good one, and some businesses collect glowing reviews from friends. So we never rate a contractor on stars alone. We weigh how many reviews there are against how long they have traded, look for specific complaints that repeat (unfinished jobs, lost deposits) rather than one-off grumbles, and check how the contractor responds. The reference-call script in the Full Trust Check gives you the other side, straight from past clients.</p></details>
+    <details><summary>What if a register is down or a record can't be found?</summary><p>We say so in the report and rate that item amber rather than guess, so you can ask the contractor for the certificate directly.</p></details>
+    <details><summary>Do contractors pay you?</summary><p>Never. We don't take payment, commission or referral fees from contractors.</p></details>
+  </div>
+</div></section>
+
+<section class="band" id="terms" style="padding-bottom:0"><div class="wrap legal">
+  <details><summary><h2>Terms of Service</h2></summary>
+  <p>Version 1.1, effective on the date the website goes live. These terms apply to every Trust Check ordered through trustedtradies.com.</p>
+<h3>1. Who we are</h3>
+<p>Trusted Tradies is a trading name of Richard Charles Jackson, a sole proprietor ("we", "us"). Physical address and address for legal notices: 6 Rooiels Close, Plattekloof 2, Cape Town, 7500. Phone: 084 993 3607. Email: hello@trustedtradies.com. Website: trustedtradies.com. We are not registered for VAT, so no VAT is charged.</p>
+<h3>2. What a Trust Check is</h3>
+<p>A Trust Check is a background and paperwork review of one contractor, for one job, at one point in time.</p>
+<ul>
+<li><strong>Background Check (R495):</strong> we look up the contractor on the NHBRC, CIDB and CIPC registers and on any trade registers that apply to your job, and we summarise public reviews, complaints and news reports.</li>
+<li><strong>Full Trust Check (R995):</strong> everything in the Background Check, plus a review of the contractor's quote and any draft contract you send us, compared with normal practice for residential building work in the Western Cape.</li>
+</ul>
+<p>We deliver the report as a PDF by WhatsApp to the mobile number you give us, with a copy by email, within 2 working days of receiving both your payment and everything we need from you.</p>
+<h3>3. What a Trust Check is not</h3>
+<p>A Trust Check is not:</p>
+<ul>
+<li>an inspection of the site, the building work, the materials or the plans</li>
+<li>engineering, architectural, legal, financial, tax or insurance advice</li>
+<li>a valuation, or confirmation that the price is fair</li>
+<li>a recommendation to use or avoid any contractor, or an endorsement of any contractor</li>
+<li>a guarantee of anything about the contractor or the project</li>
+</ul>
+<h3>4. Our judgement and assumptions</h3>
+<p>The report applies our experience of the building industry to the information available on the day of the check. Some findings depend on reasonable, calculated assumptions. Examples: that a register is up to date, that a company name on a quote refers to the registered company with that name, or what is normal for a job of that type and size. We use software, including an AI model, to help draft reports, but every report is checked and approved by a person before it is sent. We state the main assumptions in the report. They are honest professional judgements, not certainties, and they can turn out to be wrong.</p>
+<h3>5. No guarantee of the contractor or the project</h3>
+<p>We do not guarantee, and are not responsible for:</p>
+<ul>
+<li>whether the contractor starts, continues or finishes the work</li>
+<li>the quality, safety or compliance of the work, or any defects</li>
+<li>the final price, extra costs, variations or the programme</li>
+<li>deposits or other money you pay the contractor, or whether it's refunded</li>
+<li>the contractor's insolvency, disappearance, or failure to hold or renew any registration, insurance or certificate</li>
+<li>any dispute between you and the contractor</li>
+</ul>
+<p>Any agreement for building work is between you and the contractor. We are not a party to it. If the contractor causes you a loss, your claim is against the contractor, not against us.</p>
+<h3>6. Information we rely on</h3>
+<p>We rely on official registers, public sources and the information you give us. These sources can be wrong, out of date or incomplete, and we are not responsible for errors in them. Online reviews in particular are a small and uneven sample: unhappy customers are more likely to post than satisfied ones, and some reviews may be solicited or fake. The report shows what they said on the date of the check. Things can change after that date, so confirm important points, such as registrations, insurance and payment terms, directly with the contractor before you sign or pay anything.</p>
+<h3>7. Your responsibilities</h3>
+<p>You agree to:</p>
+<ul>
+<li>give us accurate and complete information, including the correct contractor details and the full quote</li>
+<li>read the whole report, including its assumptions and limits</li>
+<li>make your own decision about the contractor, and get advice from an attorney, engineer or other professional where the size or risk of your project calls for it</li>
+</ul>
+<h3>8. Prices, payment, refunds and cancellation</h3>
+<p>Prices on the website are the full price. Before you pay, the order form and the Paystack payment page show you what you are buying and the total, and you can correct your details or cancel without paying. Payment is made online through Paystack, which processes card and EFT payments under its own security standards. We never see or store your card details.</p>
+<p>You'll receive a confirmation by email when you pay, and your report by WhatsApp and email. Keep these as your record of the transaction. You can ask us for a copy at any time within 3 years.</p>
+<p>When you pay, you ask us to start work straight away. Because the service begins with your consent, the 7-day cooling-off right in section 44 of the Electronic Communications and Transactions Act does not apply (section 42(2)(d)). We still promise you a full refund if:</p>
+<ul>
+<li>you cancel before we have started the checks (we'll confirm whether we have)</li>
+<li>we decline your order for any reason</li>
+<li>we don't deliver the report within 5 working days of receiving your payment and everything we need from you, and you ask for a refund before we deliver it</li>
+</ul>
+<p>Otherwise, once the report has been delivered no refund is due, except where the law requires one. Refunds are paid back through Paystack within 30 days.</p>
+<h3>9. If we get something wrong</h3>
+<p>If you believe your report contains a factual error, or that we didn't carry out a check we said we would, tell us within 30 days of delivery. If we agree, we'll correct the report and reissue it free of charge, or refund your fee if you prefer. This doesn't limit any other right you have under the Consumer Protection Act.</p>
+<h3>10. Limit of our liability</h3>
+<p><strong>Read this clause carefully. It limits your rights against us.</strong></p>
+<p>As far as the law allows:</p>
+<ul>
+<li><strong>Our total liability</strong> for any claim connected with a Trust Check, however it arises, <strong>is limited to the fee you paid for that check.</strong></li>
+<li><strong>We are not liable for indirect or consequential loss.</strong> This includes money paid to or lost through a contractor, the cost of finishing or repairing work, delays, alternative accommodation, lost income, and loss arising from decisions you make using the report.</li>
+<li><strong>Nothing in these terms limits or excludes</strong> liability that the law doesn't allow us to limit or exclude, including liability for loss caused by our gross negligence or intentional wrongdoing, or your rights under the Consumer Protection Act that can't be waived.</li>
+</ul>
+<p>We set this limit because the fee is small compared with the value of a building project, and because a Trust Check is a review of records and paperwork, not a guarantee or an insurance policy.</p>
+<h3>11. The report is for your use only</h3>
+<p>The report is confidential and prepared only for you, to help you decide about a contractor for the job you described. You may share it with your spouse or co-owner, your bank or bond originator, your insurer and your own professional advisers. You must not publish it, post it online, or give it to the contractor or anyone else. We are not responsible to anyone else who reads or relies on it.</p>
+<h3>12. Contractors' information and corrections</h3>
+<p>We only use information that is public or that you give us, and we don't publish reports or keep public lists or ratings of contractors. If a contractor, or anyone else, believes something we hold about them is wrong, or objects to our processing of their information, they can contact us. We will review it, correct our records where needed, and tell the client concerned if a correction affects a report.</p>
+<h3>13. Independence</h3>
+<p>We don't accept payment, commission or referral fees from contractors. We may decline any order without giving a reason, for example where we have a conflict of interest. If we decline, we refund you in full.</p>
+<h3>14. Complaints</h3>
+<p>Send any complaint to hello@trustedtradies.com. We will respond within 5 working days and try to resolve it fairly. We don't belong to an industry code of conduct or a private dispute resolution scheme. If you're not satisfied, you can approach the Consumer Goods and Services Ombud or the National Consumer Commission. This doesn't affect your rights under the law.</p>
+<h3>15. Privacy</h3>
+<p>We handle personal information as set out in our Privacy Notice, which forms part of these terms.</p>
+<h3>16. General</h3>
+<p>South African law applies to these terms. If any part of them can't be enforced, the rest still applies. We may update these terms. Changes apply only to orders placed after the new version is published on the website, and each report states the version that applied to it.</p>
+  </details>
+</div></section>
+
+<section class="band" id="privacy"><div class="wrap legal">
+  <details><summary><h2>Privacy Notice</h2></summary>
+  <p>This notice explains how Trusted Tradies handles personal information under the Protection of Personal Information Act (POPIA). Our Information Officer, registered with the Information Regulator, is Richard Jackson, contactable at hello@trustedtradies.com.</p>
+<p><strong>What we collect.</strong> From clients: name, email address, mobile number, the suburb of the job, the documents you upload (such as quotes and contracts), payment confirmations from Paystack, and your acceptance of these terms. About contractors: their company and trading names, registration numbers, registration status, directors' names as shown on public registers, and public reviews and news reports.</p>
+<p><strong>Is it voluntary?</strong> Giving us your details is voluntary, but we can't carry out a check without your contact details, the contractor's name and, for a Full Trust Check, the quote.</p>
+<p><strong>Why we collect it.</strong> To carry out the check you ordered, to contact you about it, to keep a record of the work and your acceptance of these terms, and to deal with complaints or claims. We process contractors' information, taken from public records and public sources, because it's needed to carry out a check the client has asked for, which is a legitimate interest. No decision about you or a contractor is made by automated means alone: a person reviews every report.</p>
+<p><strong>Who we share it with.</strong> Only with service providers that process it for us: Google (storage and documents), Zoho (email), Tally (forms), Make (automation), Paystack (payments), Anthropic (AI drafting of the report), PDFMonkey (creating the PDF report) and Meta (WhatsApp delivery). Some of these providers store data outside South Africa. We only use providers that are bound by data protection laws or agreements giving protection similar to POPIA, and by placing an order you consent to your information being processed by them. We don't sell personal information, and we don't share reports with contractors.</p>
+<p><strong>How long we keep it.</strong> We keep orders, reports and the evidence for each check for 3 years after delivery, because that's the normal period within which a claim could be made. We then delete it.</p>
+<p><strong>Security.</strong> Access to our accounts is protected by strong passwords and two-step verification. We never see or store card details. If we become aware that your personal information has been accessed without authorisation, we'll tell you and the Information Regulator as POPIA requires.</p>
+<p><strong>Marketing.</strong> We only use your details to deliver the check you ordered. We'll send you tips or offers only if you choose to receive them, and you can opt out at any time.</p>
+<p><strong>Your rights.</strong> You can ask us for a copy of the information we hold about you, ask us to correct or delete it, or object to how we use it. Email hello@trustedtradies.com. If you're not satisfied with our response, you can complain to the Information Regulator (inforegulator.org.za).</p>
+  </details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div>
+    <span class="wm">Trusted Trad<span class="ii">ı<svg width="22" height="10" style="color:#0F3D3E" aria-hidden="true"><use href="#vial"/></svg></span>es</span>
+    <p style="margin-top:10px">Independent pre-contract checks for homeowners in the Western Cape. Not affiliated with the NHBRC, CIDB or CIPC. We don't take payment from contractors.</p>
+    <p style="margin-top:10px"><a href="#terms">Terms of Service</a> · <a href="#privacy">Privacy Notice</a> · <a href="#limits">What a check isn't</a> · <a href="paia-manual.pdf" target="_blank" rel="noopener">PAIA Manual</a></p>
+  </div>
+  <div class="fcontact">
+    <p class="flabel">Contact</p>
+    <p><span class="email-text"></span><br><span class="cfg" data-k="phone"></span></p>
+  </div>
+  <p class="legal">Trusted Tradies is a trading name of <span class="cfg" data-k="name"></span>, sole proprietor, <span class="cfg" data-k="address"></span>. Reports are delivered by WhatsApp, with a copy by email, within 2 working days of payment and quote. Payment by card or instant EFT via Paystack; no VAT charged. Terms version <span class="tv"></span>.</p>
+</div></footer>
+
+<script>
+{
+  // Fill these in before going live. They appear in the footer, the Terms and the Privacy Notice.
+  const CONFIG = {
+    name: 'Richard Charles Jackson',                  // full legal name
+    address: '6 Rooiels Close, Plattekloof 2, Cape Town, 7500',     // physical address for legal notices (ECTA s43)
+    phone: '084 993 3607',                     // contact number
+    email: 'hello@trustedtradies.com',
+    termsVersion: '1.1'
+  };
+
+  document.querySelectorAll('.cfg').forEach(el => {
+    const v = CONFIG[el.dataset.k];
+    el.textContent = v || 'To complete';
+    el.classList.toggle('missing', !v);
+  });
+  document.querySelectorAll('.email-text').forEach(e => e.textContent = CONFIG.email);
+  document.querySelectorAll('.tv').forEach(e => e.textContent = CONFIG.termsVersion);
+
+  const sumName = document.getElementById('sumName'), sumAmt = document.getElementById('sumAmt');
+  const syncSummary = () => {
+    const full = document.getElementById('pkg-full').checked;
+    sumName.textContent = full ? 'Full Trust Check' : 'Background Check';
+    sumAmt.firstChild.nodeValue = full ? 'R995 ' : 'R495 ';
+  };
+  document.querySelectorAll('input[name=pkg]').forEach(r => r.addEventListener('change', syncSummary));
+  document.querySelectorAll('[data-pkg]').forEach(a => a.addEventListener('click', () => {
+    const r = document.getElementById('pkg-' + a.dataset.pkg); if (r) { r.checked = true; syncSummary(); }
+  }));
+  const openLegal = () => { const t = document.querySelector(location.hash + ' details'); if (t) t.open = true; };
+  window.addEventListener('hashchange', openLegal); openLegal();
+  document.querySelectorAll('a[href="#terms"],a[href="#privacy"]').forEach(a => a.addEventListener('click', () => {
+    const t = document.querySelector(a.getAttribute('href') + ' details'); if (t) t.open = true;
+  }));
+
+  const f = document.getElementById('f'), err = document.getElementById('err'), done = document.getElementById('done');
+  const val = id => document.getElementById(id).value.trim();
+
+  f.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const missing = ['name', 'phone', 'email', 'suburb', 'contractor', 'job'].filter(id => !val(id));
+    if (missing.length) { err.textContent = 'Fill in the fields that are still empty.'; document.getElementById(missing[0]).focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(val('email'))) { err.textContent = 'That email address doesn\'t look right.'; document.getElementById('email').focus(); return; }
+    if (!document.getElementById('accept').checked) { err.textContent = 'Tick the box to confirm you accept the key points and the Terms before paying.'; document.getElementById('accept').focus(); return; }
+    err.textContent = '';
+    const stamp = new Date().toISOString();
+    const text = [
+      'TRUST CHECK REQUEST',
+      'Check: ' + f.querySelector('input[name=pkg]:checked').value,
+      'Name: ' + val('name'), 'Mobile: ' + val('phone'), 'Email: ' + val('email'),
+      'Job suburb: ' + val('suburb'), 'Contractor: ' + val('contractor'),
+      'Company reg no: ' + (val('reg') || 'not given'), 'Type of job: ' + val('job'),
+      'Quote value: ' + (val('value') || 'not given'), 'Signing: ' + val('when'),
+      'Concerns: ' + (val('notes') || 'none given'),
+      'Terms accepted: version ' + CONFIG.termsVersion + ' at ' + stamp,
+      '', 'Quote attached: please attach before sending.'
+    ].join('\n');
+    document.getElementById('summary').textContent = text;
+    document.getElementById('mail').href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Trust Check request: ' + val('contractor')) + '&body=' + encodeURIComponent(text);
+    f.style.display = 'none';
+    done.classList.add('show');
+    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    const msg = document.getElementById('copied');
+    try { await navigator.clipboard.writeText(document.getElementById('summary').textContent); msg.textContent = 'Copied. Paste it into an email to ' + CONFIG.email + '.'; }
+    catch (e) { msg.textContent = 'Copy was blocked here. Select the text above and copy it.'; }
+  });
+}
+</script>
+</body>
+</html>
