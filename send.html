@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Sending · Trusted Tradies</title>
+<style>body{font-family:Arial,sans-serif;max-width:480px;margin:60px auto;padding:0 20px;color:#0F3D3E}</style>
+</head>
+<body>
+<p id="msg">Sending…</p>
+<script>
+(function(){
+  // Relays findings to the report automation as a POST, so there is no URL length limit.
+  // Usage: send.html#k=KEY&action=draft&d=BASE64   (the part after # never leaves this browser)
+  var HOOK='https://hook.us2.make.com/n4py9u51x694hwri3jdwdvk2ahud43xx';
+  var p={};location.hash.slice(1).split('&').forEach(function(x){var i=x.indexOf('=');if(i>0){try{p[x.slice(0,i)]=decodeURIComponent(x.slice(i+1))}catch(e){}}});
+  if(!p.k||!p.action||!p.d){document.getElementById('msg').textContent='This link is incomplete.';return}
+  var f=document.createElement('form');f.method='POST';f.action=HOOK;f.acceptCharset='utf-8';
+  ['k','action','d','ref'].forEach(function(n){if(p[n]){var i=document.createElement('input');i.type='hidden';i.name=n;i.value=p[n];f.appendChild(i)}});
+  document.body.appendChild(f);history.replaceState(null,'',location.pathname);f.submit();
+})();
+</script>
+</body>
+</html>
