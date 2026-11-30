@@ -43,7 +43,7 @@ select{width:auto;min-width:130px}
 var HOOK='https://hook.us2.make.com/n4py9u51x694hwri3jdwdvk2ahud43xx';
 var app=document.getElementById('app');
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function frag(name){var parts=location.hash.slice(1).split('&');for(var i=0;i<parts.length;i++){var e=parts[i].indexOf('=');if(e>0&&parts[i].slice(0,e)===name)return decodeURIComponent(parts[i].slice(e+1))}return ''}
+function frag(name){var parts=location.hash.slice(1).split('&');for(var i=0;i<parts.length;i++){var e=parts[i].indexOf('=');if(e>0&&parts[i].slice(0,e)===name){try{return decodeURIComponent(parts[i].slice(e+1))}catch(x){return ''}}}return ''}
 function b64dec(s){return decodeURIComponent(escape(atob(s)))}
 function b64enc(s){return btoa(unescape(encodeURIComponent(s)))}
 var k=frag('k'),raw=frag('d'),P;
