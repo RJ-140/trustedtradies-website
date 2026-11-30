@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Review draft · Trusted Tradies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2a2a;--teal:#0F3D3E;--orange:#E8590C;--line:#d9dedb;--muted:#5b6b6a;--bg:#f6f7f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Public Sans',Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{position:sticky;top:0;z-index:2;background:var(--teal);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .t{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;flex:1;min-width:200px}
+header .t small{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:400;opacity:.8;letter-spacing:.06em}
+button{font:600 15px 'Public Sans',Arial,sans-serif;border:0;border-radius:4px;padding:11px 18px;cursor:pointer}
+.go{background:var(--orange);color:#fff}
+.go:disabled{opacity:.5;cursor:default}
+main{max-width:760px;margin:0 auto;padding:16px 16px 80px}
+.note{font-size:14px;color:var(--muted);line-height:1.5;margin:4px 0 18px}
+section{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 14px}
+h2{font-family:'Barlow Condensed',sans-serif;font-size:20px;color:var(--teal);margin:0 0 10px;letter-spacing:.01em}
+label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+label.changed{color:var(--orange)}
+textarea,input,select{width:100%;font:15px/1.45 'Public Sans',Arial,sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:#fff}
+textarea{resize:vertical;min-height:42px}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+select{width:auto;min-width:130px}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.row>div{flex:1;min-width:140px}
+.flag{background:#fff6ed;border-color:#f3c9a8}
+.flag li{margin:4px 0;font-size:14px;line-height:1.45}
+.err{max-width:520px;margin:15vh auto;padding:0 24px;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+var HOOK='https://hook.us2.make.com/n4py9u51x694hwri3jdwdvk2ahud43xx';
+var app=document.getElementById('app');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function frag(name){var parts=location.hash.slice(1).split('&');for(var i=0;i<parts.length;i++){var e=parts[i].indexOf('=');if(e>0&&parts[i].slice(0,e)===name)return decodeURIComponent(parts[i].slice(e+1))}return ''}
+function b64dec(s){return decodeURIComponent(escape(atob(s)))}
+function b64enc(s){return btoa(unescape(encodeURIComponent(s)))}
+var k=frag('k'),raw=frag('d'),P;
+try{P=JSON.parse(b64dec(raw));var s=frag('s');if(s&&!P.src){try{P.src=JSON.parse(b64dec(s))}catch(e){}}if(P&&P.src===undefined)P.src=null}catch(e){P=null}
+if(!k||!P||!P.report_no){app.innerHTML='<div class="err"><h2>This link is incomplete</h2><p>Open the <b>Review and edit</b> button from the draft email again. If it still fails, the email app may have cut the link short; open the email on a computer instead.</p></div>';return}
+
+var LABEL={overall_rating:'Overall rating',overall_line:'Overall verdict (1–2 sentences)',raise_1:'Raise before signing 1',raise_2:'Raise before signing 2',raise_3:'Raise before signing 3',
+contractor:'Contractor',client_name:'Prepared for',job_type:'Job',suburb:'Suburb',reg_no:'Reg no (as given)',quote_ref:'Quote',quote_value_text:'Quote value',check_date:'Checked',
+reviews_verdict:'Reviews: how reliable',reviews_praised:'Reviews: praised',reviews_criticised:'Reviews: criticised',reviews_not_found:'Reviews: not found',reviews_meaning:'Reviews: what it means',
+price_line:'Price sense-check',assumptions:'Assumptions',questions:'Questions to ask (one per line)'};
+var GROUPS=[
+ ['Summary',['overall_rating','overall_line','raise_1','raise_2','raise_3']],
+ ['Report header',['contractor','client_name','job_type','suburb','reg_no','quote_ref','quote_value_text','check_date']],
+ ['NHBRC',['nhbrc_rating','nhbrc_finding','nhbrc_detail']],
+ ['CIDB',['cidb_rating','cidb_finding','cidb_detail']],
+ ['CIPC company record',['cipc_rating','cipc_finding','cipc_detail']],
+ ['Electrical, plumbing and gas',['trades_rating','trades_finding','trades_detail']],
+ ['Reviews and track record',['reviews_rating','reviews_finding','reviews_verdict','reviews_praised','reviews_criticised','reviews_not_found','reviews_meaning']],
+ ['Quote and terms',['deposit_rating','deposit_finding','scope_rating','scope_finding','terms_rating','terms_finding','price_line',
+   'q_deposit_says','q_deposit_change','q_stages_says','q_stages_change','q_retention_says','q_retention_change','q_approvals_says','q_approvals_change',
+   'q_provisional_says','q_provisional_change','q_variations_says','q_variations_change','q_completion_says','q_completion_change','q_cocs_says','q_cocs_change']],
+ ['Assumptions and questions',['assumptions','questions']]
+];
+function lab(key){if(LABEL[key])return LABEL[key];var m=key.match(/^q_(\w+)_(says|change)$/);if(m)return 'Quote '+m[1]+(m[2]==='says'?': what it says':': suggested change');
+ var p=key.split('_');var n=p.shift();var map={rating:'rating',finding:'finding (short, for the table)',detail:'detail'};return n.toUpperCase()+' '+(map[p.join('_')]||p.join(' '))}
+var ORIG=JSON.stringify(P);
+
+var h='<header><div class="t">Review draft '+esc(P.report_no)+'<small>'+esc(P.contractor||'')+' · '+esc(P.client_name||'')+'</small></div><button class="go" id="save">Make new draft</button></header><main>';
+h+='<p class="note">Change any wording below, then press <b>Make new draft</b>. A new draft PDF arrives at hello@ in about a minute with its own Approve button. Nothing goes to the client until you approve.</p>';
+if(Array.isArray(P.needs_checking)&&P.needs_checking.length){h+='<section class="flag"><h2>Flagged for you to check</h2><ul>'+P.needs_checking.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></section>'}
+var seen={};
+GROUPS.forEach(function(g){
+ var keys=g[1].filter(function(x){return x in P});if(!keys.length)return;
+ if(P.package==='BACKGROUND'&&g[0]==='Quote and terms'){keys.forEach(function(x){seen[x]=1});return}
+ h+='<section><h2>'+esc(g[0])+'</h2>';
+ keys.forEach(function(key){seen[key]=1;var v=P[key];var id='f_'+key;
+  if(/_rating$/.test(key)){var opts=key==='overall_rating'||['nhbrc','cidb','cipc','trades','reviews'].indexOf(key.split('_')[0])>=0?['GREEN','AMBER','RED']:['GREEN','AMBER','RED','N/A'];
+   h+='<label for="'+id+'">'+esc(lab(key))+'</label><select id="'+id+'" data-k="'+key+'">'+opts.map(function(o){return '<option'+(o===v?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'}
+  else{h+='<label for="'+id+'">'+esc(lab(key))+'</label><textarea id="'+id+'" data-k="'+key+'" rows="'+Math.min(8,Math.max(1,Math.ceil(String(v).length/70)+(String(v).split('\n').length-1)))+'">'+esc(v)+'</textarea>'}
+ });h+='</section>'});
+if(P.src&&typeof P.src==='object'){h+='<section><h2>Source links in the PDF</h2>';['cipc','nhbrc','cidb','trades','reviews'].forEach(function(s){h+='<label for="s_'+s+'">'+s.toUpperCase()+' link</label><input id="s_'+s+'" data-src="'+s+'" value="'+esc(P.src[s]||'')+'">'});h+='</section>'}
+h+='</main>';
+app.innerHTML=h;
+
+app.addEventListener('input',function(e){var t=e.target;if(t.previousElementSibling&&t.previousElementSibling.tagName==='LABEL')t.previousElementSibling.classList.add('changed')});
+document.getElementById('save').addEventListener('click',function(){
+ var Q=JSON.parse(ORIG);
+ app.querySelectorAll('[data-k]').forEach(function(el){Q[el.dataset.k]=el.value});
+ if(Q.src&&typeof Q.src==='object'){app.querySelectorAll('[data-src]').forEach(function(el){Q.src[el.dataset.src]=el.value.trim()})}
+ var f=document.createElement('form');f.method='POST';f.action=HOOK;f.target='_blank';f.acceptCharset='utf-8';
+ var fields={k:k,action:'edit',ref:Q.report_no,rating:Q.overall_rating,contractor:Q.contractor,client:Q.client_name,d:b64enc(JSON.stringify(Q))};
+ Object.keys(fields).forEach(function(n){var i=document.createElement('input');i.type='hidden';i.name=n;i.value=fields[n];f.appendChild(i)});
+ document.body.appendChild(f);f.submit();f.remove();
+ var b=document.getElementById('save');b.textContent='Sent: check hello@ for the new draft';b.disabled=true;
+ setTimeout(function(){b.textContent='Make new draft';b.disabled=false},8000);
+});
+})();
+</script>
+</body>
+</html>
