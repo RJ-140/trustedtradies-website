@@ -1,0 +1,60 @@
+// ==UserScript==
+// @name         Trusted Tradies – register search helper
+// @namespace    https://trustedtradies.com
+// @version      1.0
+// @description  When a Trusted Tradies review link opens the NHBRC or CIDB register, fills in the contractor name and runs the search.
+// @match        https://www.eservices.nhbrc.org.za/Home/CertificateVerication*
+// @match        https://portal.cidb.org.za/RegisterOfContractors/*
+// @grant        none
+// @run-at       document-idle
+// @downloadURL  https://trustedtradies.com/tt-helper.user.js
+// @updateURL    https://trustedtradies.com/tt-helper.user.js
+// ==/UserScript==
+(function () {
+  'use strict';
+  // Only acts when the link from the review page carries #tt=<name>. Normal visits are untouched.
+  var m = location.hash.match(/(?:^#|&)tt=([^&]*)/);
+  if (!m) return;
+  var name = '';
+  try { name = decodeURIComponent(m[1].replace(/\+/g, ' ')).trim(); } catch (e) { return; }
+  if (!name) return;
+  history.replaceState(null, '', location.pathname + location.search); // run once only
+
+  function waitFor(find, done, tries) {
+    tries = tries == null ? 80 : tries;
+    var el = find();
+    if (el) return done(el);
+    if (tries > 0) setTimeout(function () { waitFor(find, done, tries - 1); }, 250);
+  }
+  function setValue(el, v) {
+    var setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    setter.call(el, v);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  if (/nhbrc\.org\.za$/.test(location.hostname)) {
+    // NHBRC builder verification: choose "Company Name", fill the name, press Search.
+    waitFor(function () { return document.querySelector('input[name="SearchType"][value="CompanyName"]'); }, function (radio) {
+      radio.click();
+      waitFor(function () { return document.querySelector('input[name="CertificateNo"]'); }, function (box) {
+        setValue(box, name);
+        var btn = document.querySelector('[name="searchButton"], #searchButton, form button[type="submit"], form input[type="submit"]');
+        setTimeout(function () { if (btn) btn.click(); else if (box.form) box.form.submit(); }, 150);
+      });
+    });
+  } else if (/cidb\.org\.za$/.test(location.hostname)) {
+    // CIDB register of contractors: put the name in the search box and press Search.
+    waitFor(function () {
+      return document.querySelector('.entitylist-search input, input.query, input[placeholder*="asterisk"], input[title*="asterisk"]');
+    }, function (box) {
+      setValue(box, name);
+      var wrap = box.closest('.entitylist-search, .input-group, form, div');
+      var btn = wrap && wrap.querySelector('button, input[type="submit"]');
+      setTimeout(function () {
+        if (btn) btn.click();
+        else box.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true }));
+      }, 150);
+    });
+  }
+})();
