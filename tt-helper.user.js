@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Trusted Tradies – register search helper
 // @namespace    https://trustedtradies.com
-// @version      1.0
+// @version      1.1
 // @description  When a Trusted Tradies review link opens the NHBRC or CIDB register, fills in the contractor name and runs the search.
 // @match        https://www.eservices.nhbrc.org.za/Home/CertificateVerication*
 // @match        https://portal.cidb.org.za/RegisterOfContractors/*
@@ -44,17 +44,34 @@
       });
     });
   } else if (/cidb\.org\.za$/.test(location.hostname)) {
-    // CIDB register of contractors: put the name in the search box and press Search.
-    waitFor(function () {
+    // CIDB register of contractors. The page first loads its own default list (thousands of rows);
+    // wait for that to finish, otherwise it overwrites our search results.
+    var findBox = function () {
       return document.querySelector('.entitylist-search input, input.query, input[placeholder*="asterisk"], input[title*="asterisk"]');
-    }, function (box) {
+    };
+    var gridLoaded = function () {
+      var rows = document.querySelectorAll('.entity-grid table tbody tr');
+      var loading = [].some.call(document.querySelectorAll('.entity-grid .view-loading, .entity-grid .loading'), function (el) { return el.offsetParent !== null; });
+      return rows.length > 0 && !loading;
+    };
+    var countText = function () { var a = document.querySelector('.entity-grid [role="alert"], [role="alert"]'); return a ? a.textContent : ''; };
+    var runSearch = function (box) {
       setValue(box, name);
       var wrap = box.closest('.entitylist-search, .input-group, form, div');
       var btn = wrap && wrap.querySelector('button, input[type="submit"]');
+      if (btn) btn.click();
+      else box.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true }));
+    };
+    waitFor(function () { var b = findBox(); return b && gridLoaded() ? b : null; }, function (box) {
       setTimeout(function () {
-        if (btn) btn.click();
-        else box.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true }));
-      }, 150);
-    });
+        var before = countText();
+        runSearch(box);
+        // Safety net: if the default list comes back over our results, search once more.
+        setTimeout(function () {
+          var b = findBox();
+          if (b && countText() === before) runSearch(b);
+        }, 12000);
+      }, 1200);
+    }, 160);
   }
 })();
