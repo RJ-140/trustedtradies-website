@@ -224,7 +224,7 @@ footer dt{color:#9fc1bd}footer dd{margin:0}
 <section class="band conc"><div class="wrap">
   <h2>How it works</h2>
   <div class="steps">
-    <div><span class="n">01 · ORDER</span><h3>Send the details and the quote</h3><p>Fill in the form with the contractor's name and, if you have it, their company registration number. Attach the quote and pay online.</p></div>
+    <div><span class="n">01 · ORDER</span><h3>Send the details and the quote</h3><p>Fill in the form with the contractor's name and, if you have it, their company registration number. For the Full Trust Check, upload the quote as a photo or PDF, then pay online.</p></div>
     <div><span class="n">02 · CHECK</span><h3>We do the checks</h3><p>We search the registers and the public record, and go through the quote against how building work is normally priced and staged.</p></div>
     <div><span class="n">03 · REPORT</span><h3>You get the report</h3><p>A branded PDF on your WhatsApp, with a copy by email, within 2 working days: the summary up front, every item rated, the source for each finding, and the questions to ask before you sign.</p></div>
   </div>
@@ -306,70 +306,17 @@ footer dt{color:#9fc1bd}footer dd{margin:0}
 
 <section class="band" id="order"><div class="wrap">
   <h2>Order a Trust Check</h2>
-  <p class="intro">Tell us about the contractor and your job. After you submit, you'll go straight to secure payment, and we'll start as soon as it clears.</p>
+  <p class="intro">Tell us about the contractor and your job. For the Full Trust Check, upload a photo or PDF of the quote so we can review it line by line. After you submit, we email you a secure Paystack payment link, and we start as soon as it clears.</p>
   <div class="orderwrap"><div>
-  <form id="f" novalidate>
-    <fieldset>
-      <legend>Which check?</legend>
-      <label class="choice"><input type="radio" name="pkg" value="Full Trust Check (R995)" id="pkg-full" checked> <span>Full Trust Check, R995<br><span class="opt">Background checks plus a full quote and terms review</span></span></label>
-      <label class="choice"><input type="radio" name="pkg" value="Background Check (R495)" id="pkg-background"> <span>Background Check, R495<br><span class="opt">Registrations, company status and track record</span></span></label>
-    </fieldset>
-    <div class="row2">
-      <label for="name">Your name<input id="name" autocomplete="name" required></label>
-      <label for="phone"><span>Mobile number <span class="opt">· for your report on WhatsApp</span></span><input id="phone" type="tel" autocomplete="tel" required></label>
-    </div>
-    <div class="row2">
-      <label for="email">Email<input id="email" type="email" autocomplete="email" required></label>
-      <label for="suburb">Suburb of the job<input id="suburb" required></label>
-    </div>
-    <label for="contractor">Contractor's name, as on the quote<input id="contractor" required></label>
-    <div class="row2">
-      <label for="reg"><span>Company reg. no. <span class="opt">· optional</span></span><input id="reg" placeholder="2015/123456/07"></label>
-      <label for="value"><span>Quote value <span class="opt">· optional</span></span><input id="value" inputmode="numeric" placeholder="R450 000"></label>
-    </div>
-    <div class="row2">
-      <label for="job">Type of job<select id="job" required>
-        <option value="">Choose one</option><option>New home</option><option>Extension or second storey</option><option>Renovation or alterations</option><option>Roofing or waterproofing</option><option>Electrical</option><option>Plumbing</option><option>Other</option>
-      </select></label>
-      <label for="when">When do you plan to sign?<select id="when">
-        <option>This week</option><option selected>Within a month</option><option>Just comparing quotes</option>
-      </select></label>
-    </div>
-    <label for="notes"><span>Anything worrying you? <span class="opt">· optional</span></span><textarea id="notes"></textarea></label>
-
-    <div class="keypts" id="keypts">
-      <h3>Before you pay, read these points</h3>
-      <ol>
-        <li><strong>A Trust Check is not a guarantee.</strong> It reports what public records and your quote show on the day we check, together with our professional judgement and some reasonable assumptions. It can't predict how your project will turn out.</li>
-        <li><strong>We are not responsible for what the contractor does.</strong> If the contractor takes a deposit and doesn't finish, overcharges, does poor work or disappears, that is between you and the contractor.</li>
-        <li><strong>Our liability is limited to the fee you paid</strong> for the check, except where the law doesn't allow that limit.</li>
-        <li><strong>The report is for your use only.</strong> Don't publish it online or share it with the contractor.</li>
-        <li><strong>We start as soon as you pay</strong>, so the 7-day cooling-off right doesn't apply. You still get a full refund if we haven't started, if we decline your order, or if we don't deliver within 5 working days.</li>
-      </ol>
-      <label class="accept" for="accept"><input type="checkbox" id="accept" required> <span>I have read and accept these points and the <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Notice</a> (version <span class="tv">1.1</span>).</span></label>
-    </div>
-
-    <p class="err" id="err" role="alert"></p>
-    <button class="btn" type="submit">Continue to payment</button>
-  </form>
-  <div id="done" aria-live="polite">
-    <h3>Your request is ready</h3>
-    <p>Online payment isn't connected on this preview page yet. Copy your request and send it, with the quote attached, to <strong class="email-text"></strong>.</p>
-    <div id="summary"></div>
-    <div class="donebtns">
-      <button class="btn" type="button" id="copy">Copy request</button>
-      <a class="btn alt" id="mail" href="#">Open in email</a>
-    </div>
-    <p class="opt" id="copied"></p>
-  </div>
+  <iframe data-tally-src="https://tally.so/embed/PRObVP?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1600" frameborder="0" marginheight="0" marginwidth="0" title="Trust Check order form"></iframe>
+  <noscript><p>The order form needs JavaScript. You can also open it directly: <a href="https://tally.so/r/PRObVP">Trust Check order form</a>.</p></noscript>
   </div>
   <aside class="summary" aria-live="polite">
-    <h3 id="sumName">Full Trust Check</h3>
-    <div class="amt" id="sumAmt">R995 <span>per contractor</span></div>
+    <h3>How ordering works</h3>
     <ol>
-      <li>Fill in this form and attach the quote</li>
-      <li>Pay securely by card or instant EFT</li>
-      <li>Get your report on WhatsApp, with a copy by email, within 2 working days</li>
+      <li>Fill in the form. For the Full Trust Check (R995), upload the quote as a photo or PDF</li>
+      <li>Pay securely through the Paystack link we email you</li>
+      <li>Get your report within 2 working days of payment and the quote</li>
     </ol>
     <p class="indep">We don't take payment from contractors, and we never contact them about your check.</p>
   </aside>
@@ -514,56 +461,15 @@ footer dt{color:#9fc1bd}footer dd{margin:0}
   document.querySelectorAll('.email-text').forEach(e => e.textContent = CONFIG.email);
   document.querySelectorAll('.tv').forEach(e => e.textContent = CONFIG.termsVersion);
 
-  const sumName = document.getElementById('sumName'), sumAmt = document.getElementById('sumAmt');
-  const syncSummary = () => {
-    const full = document.getElementById('pkg-full').checked;
-    sumName.textContent = full ? 'Full Trust Check' : 'Background Check';
-    sumAmt.firstChild.nodeValue = full ? 'R995 ' : 'R495 ';
-  };
-  document.querySelectorAll('input[name=pkg]').forEach(r => r.addEventListener('change', syncSummary));
-  document.querySelectorAll('[data-pkg]').forEach(a => a.addEventListener('click', () => {
-    const r = document.getElementById('pkg-' + a.dataset.pkg); if (r) { r.checked = true; syncSummary(); }
-  }));
   const openLegal = () => { const t = document.querySelector(location.hash + ' details'); if (t) t.open = true; };
   window.addEventListener('hashchange', openLegal); openLegal();
   document.querySelectorAll('a[href="#terms"],a[href="#privacy"]').forEach(a => a.addEventListener('click', () => {
     const t = document.querySelector(a.getAttribute('href') + ' details'); if (t) t.open = true;
   }));
 
-  const f = document.getElementById('f'), err = document.getElementById('err'), done = document.getElementById('done');
-  const val = id => document.getElementById(id).value.trim();
-
-  f.addEventListener('submit', ev => {
-    ev.preventDefault();
-    const missing = ['name', 'phone', 'email', 'suburb', 'contractor', 'job'].filter(id => !val(id));
-    if (missing.length) { err.textContent = 'Fill in the fields that are still empty.'; document.getElementById(missing[0]).focus(); return; }
-    if (!/^\S+@\S+\.\S+$/.test(val('email'))) { err.textContent = 'That email address doesn\'t look right.'; document.getElementById('email').focus(); return; }
-    if (!document.getElementById('accept').checked) { err.textContent = 'Tick the box to confirm you accept the key points and the Terms before paying.'; document.getElementById('accept').focus(); return; }
-    err.textContent = '';
-    const stamp = new Date().toISOString();
-    const text = [
-      'TRUST CHECK REQUEST',
-      'Check: ' + f.querySelector('input[name=pkg]:checked').value,
-      'Name: ' + val('name'), 'Mobile: ' + val('phone'), 'Email: ' + val('email'),
-      'Job suburb: ' + val('suburb'), 'Contractor: ' + val('contractor'),
-      'Company reg no: ' + (val('reg') || 'not given'), 'Type of job: ' + val('job'),
-      'Quote value: ' + (val('value') || 'not given'), 'Signing: ' + val('when'),
-      'Concerns: ' + (val('notes') || 'none given'),
-      'Terms accepted: version ' + CONFIG.termsVersion + ' at ' + stamp,
-      '', 'Quote attached: please attach before sending.'
-    ].join('\n');
-    document.getElementById('summary').textContent = text;
-    document.getElementById('mail').href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Trust Check request: ' + val('contractor')) + '&body=' + encodeURIComponent(text);
-    f.style.display = 'none';
-    done.classList.add('show');
-    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-
-  document.getElementById('copy').addEventListener('click', async () => {
-    const msg = document.getElementById('copied');
-    try { await navigator.clipboard.writeText(document.getElementById('summary').textContent); msg.textContent = 'Copied. Paste it into an email to ' + CONFIG.email + '.'; }
-    catch (e) { msg.textContent = 'Copy was blocked here. Select the text above and copy it.'; }
-  });
+  const tallyJs = 'https://tally.so/widgets/embed.js';
+  const loadTally = () => { if (typeof Tally !== 'undefined') Tally.loadEmbeds(); else document.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(e => e.src = e.dataset.tallySrc); };
+  const ts = document.createElement('script'); ts.src = tallyJs; ts.onload = loadTally; ts.onerror = loadTally; document.body.appendChild(ts);
 }
 </script>
 </body>
