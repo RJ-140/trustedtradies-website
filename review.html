@@ -34,6 +34,13 @@ select{width:auto;min-width:130px}
 .flag{background:#fff6ed;border-color:#f3c9a8}
 .flag li{margin:4px 0;font-size:14px;line-height:1.45}
 .err{max-width:520px;margin:15vh auto;padding:0 24px;line-height:1.6}
+.src{margin:14px 0 2px;padding:10px 12px;background:#f1f5f4;border-radius:4px}
+.src .h{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.src a{display:block;font-weight:600;color:var(--teal);text-decoration:underline;margin:4px 0;font-size:15px;word-break:break-word}
+.src a span{font-weight:400;color:var(--muted);text-decoration:none;font-size:13px}
+.src .tip{font-size:13px;color:var(--muted);margin:2px 0 6px}
+.src details{margin-top:6px;font-size:13px}.src summary{cursor:pointer;color:var(--muted)}
+.copied{color:var(--orange);font-size:12px;margin-left:6px}
 </style>
 </head>
 <body>
@@ -70,6 +77,33 @@ var GROUPS=[
 function lab(key){if(LABEL[key])return LABEL[key];var m=key.match(/^q_(\w+)_(says|change)$/);if(m)return 'Quote '+m[1]+(m[2]==='says'?': what it says':': suggested change');
  var p=key.split('_');var n=p.shift();var map={rating:'rating',finding:'finding (short, for the table)',detail:'detail'};return n.toUpperCase()+' '+(map[p.join('_')]||p.join(' '))}
 var ORIG=JSON.stringify(P);
+// ---- source links: one block under each section, always clickable, pre-filled where the site allows ----
+var NAME=String(P.contractor||'').trim(),CORE=NAME.replace(/\s*\(?\b(pty|proprietary)\)?\s*\(?ltd\)?\.?|\s+limited\b|\s+cc\b/ig,'').trim()||NAME,REG=String(P.reg_no||'').trim(),SUB=String(P.suburb||'').trim();
+var S=(P.src&&typeof P.src==='object')?P.src:{};
+function G(q){return 'https://www.google.com/search?q='+encodeURIComponent(q)}
+function isGeneric(u,key){u=String(u||'');if(!u)return true;
+ if(key==='cipc')return /^https?:\/\/(www\.)?bizportal\.gov\.za\/?$/i.test(u);
+ if(key==='cidb')return !/ContractorView/i.test(u);
+ if(key==='nhbrc')return /CertificateVerication\/?$/i.test(u);
+ if(key==='reviews')return /google\.[a-z.]+\/(search|maps\/?$)/i.test(u)&&!/maps\/place/i.test(u);
+ return false}
+var NHBRC_PAGE='https://www.eservices.nhbrc.org.za/Home/CertificateVerication',CIDB_PAGE='https://portal.cidb.org.za/RegisterOfContractors/';
+function L(href,text,note,copy){return '<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer"'+(copy?' data-copy="'+esc(copy)+'"':'')+'>'+esc(text)+(note?' <span>'+esc(note)+'</span>':'')+'</a>'}
+var SRC={
+ nhbrc:function(){var u=S.nhbrc&&!isGeneric(S.nhbrc,'nhbrc')?S.nhbrc:null;return (u?L(u,'NHBRC result page'):'')+L(NHBRC_PAGE,'NHBRC builder verification','opens their search; the name is copied for you',CORE)+'<div class="tip">NHBRC\'s site doesn\'t accept a pre-filled search. Choose <b>Company Name</b>, paste (Ctrl+V) and press Search.</div>'},
+ cidb:function(){if(S.cidb&&!isGeneric(S.cidb,'cidb'))return L(S.cidb,'CIDB record for this contractor','opens the contractor\'s own CIDB page');return L(CIDB_PAGE,'CIDB register of contractors','opens their search; the name is copied for you','*'+CORE+'*')+'<div class="tip">The checker didn\'t record this contractor\'s CIDB page (usually because it wasn\'t found). Paste into the search box and press Enter.</div>'},
+ cipc:function(){var a=S.cipc&&!isGeneric(S.cipc,'cipc')?L(S.cipc,'Company record'):'';return a+L(G('"'+(REG||CORE)+'"'+(REG?' "'+CORE+'"':'')+' company registration status'),'Company registration search','Google, pre-filled with '+(REG?'the reg no and name':'the name'))+L('https://www.bizportal.gov.za','BizPortal','official record; needs your CIPC login')},
+ trades:function(){return S.trades?L(S.trades,'Trade register result'):'<div class="tip">No trade register link (not applicable to this job, or no electrician or plumber named on the quote).</div>'},
+ reviews:function(){var maps=S.reviews&&!isGeneric(S.reviews,'reviews')?S.reviews:'https://www.google.com/maps/search/'+encodeURIComponent(CORE+(SUB?' '+SUB:''));
+  return L(maps,'Google reviews',S.reviews&&!isGeneric(S.reviews,'reviews')?'the business\'s own Google Maps page':'Google Maps, pre-filled with the name and suburb')
+   +L(S.hellopeter||G('site:hellopeter.com "'+CORE+'"'),'HelloPeter',S.hellopeter?'the business\'s own page':'Google, pre-filled to HelloPeter pages')
+   +L(G('site:saflii.org "'+CORE+'"'),'Court judgments (SAFLII)','Google, pre-filled')
+   +L('https://www.google.com/search?tbm=nws&q='+encodeURIComponent('"'+CORE+'"'),'News','Google News, pre-filled')}
+};
+var SRC_FOR={'NHBRC':'nhbrc','CIDB':'cidb','CIPC company record':'cipc','Electrical, plumbing and gas':'trades','Reviews and track record':'reviews'};
+function srcBlock(key){var h='<div class="src"><div class="h">Check the source</div>'+SRC[key]();
+ if(P.src&&typeof P.src==='object'&&key in P.src||P.src&&typeof P.src==='object'&&['cipc','nhbrc','cidb','trades','reviews'].indexOf(key)>=0){h+='<details><summary>Change the link printed in the PDF</summary><input id="s_'+key+'" data-src="'+key+'" value="'+esc(P.src[key]||'')+'"></details>'}
+ return h+'</div>'}
 
 var h='<header><div class="t">Review draft '+esc(P.report_no)+'<small>'+esc(P.contractor||'')+' · '+esc(P.client_name||'')+'</small></div><button class="go" id="save">Make new draft</button></header><main>';
 h+='<p class="note">Change any wording below, then press <b>Make new draft</b>. A new draft PDF arrives at hello@ in about a minute with its own Approve button. Nothing goes to the client until you approve.</p>';
@@ -83,11 +117,11 @@ GROUPS.forEach(function(g){
   if(/_rating$/.test(key)){var opts=key==='overall_rating'||['nhbrc','cidb','cipc','trades','reviews'].indexOf(key.split('_')[0])>=0?['GREEN','AMBER','RED']:['GREEN','AMBER','RED','N/A'];
    h+='<label for="'+id+'">'+esc(lab(key))+'</label><select id="'+id+'" data-k="'+key+'">'+opts.map(function(o){return '<option'+(o===v?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'}
   else{h+='<label for="'+id+'">'+esc(lab(key))+'</label><textarea id="'+id+'" data-k="'+key+'" rows="'+Math.min(8,Math.max(1,Math.ceil(String(v).length/70)+(String(v).split('\n').length-1)))+'">'+esc(v)+'</textarea>'}
- });h+='</section>'});
-if(P.src&&typeof P.src==='object'){h+='<section><h2>Source links in the PDF</h2>';['cipc','nhbrc','cidb','trades','reviews'].forEach(function(s){h+='<label for="s_'+s+'">'+s.toUpperCase()+' link</label><input id="s_'+s+'" data-src="'+s+'" value="'+esc(P.src[s]||'')+'">'});h+='</section>'}
+ });if(SRC_FOR[g[0]])h+=srcBlock(SRC_FOR[g[0]]);h+='</section>'});
 h+='</main>';
 app.innerHTML=h;
 
+app.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-copy]');if(!a)return;var t=a.getAttribute('data-copy');try{navigator.clipboard.writeText(t).then(function(){if(!a.querySelector('.copied')){var c=document.createElement('span');c.className='copied';c.textContent='copied: '+t;a.appendChild(c)}})}catch(x){}});
 app.addEventListener('input',function(e){var t=e.target;if(t.previousElementSibling&&t.previousElementSibling.tagName==='LABEL')t.previousElementSibling.classList.add('changed')});
 document.getElementById('save').addEventListener('click',function(){
  var Q=JSON.parse(ORIG);
