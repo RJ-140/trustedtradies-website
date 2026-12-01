@@ -1,10 +1,11 @@
 // ==UserScript==
 // @name         Trusted Tradies – register search helper
 // @namespace    https://trustedtradies.com
-// @version      1.2
-// @description  When a Trusted Tradies link (review page or checker workbench) opens the NHBRC or CIDB register, fills in the contractor and runs the search. Replaces the older 'register autofill' script.
+// @version      1.3
+// @description  When a Trusted Tradies link (review page or checker workbench) opens NHBRC, CIDB or BizPortal (CIPC), fills in the contractor and runs the search. Replaces the older 'register autofill' script.
 // @match        https://www.eservices.nhbrc.org.za/Home/CertificateVerication*
 // @match        https://portal.cidb.org.za/RegisterOfContractors/*
+// @match        https://www.bizportal.gov.za/*
 // @grant        none
 // @run-at       document-idle
 // @downloadURL  https://trustedtradies.com/tt-helper.user.js
@@ -12,6 +13,51 @@
 // ==/UserScript==
 (function () {
   'use strict';
+
+  // ---------- BizPortal (CIPC BizProfile search). Needs Richard to be signed in. ----------
+  if (/bizportal\.gov\.za$/.test(location.hostname)) {
+    var KEY = 'ttCipcSearch';
+    var hm = location.hash.match(/(?:^#|&)tt=([^&]*)/);
+    if (hm) {
+      var q = '';
+      try { q = decodeURIComponent(hm[1].replace(/\+/g, ' ')).trim(); } catch (e) {}
+      history.replaceState(null, '', location.pathname + location.search);
+      if (q) sessionStorage.setItem(KEY, JSON.stringify({ q: q, at: Date.now() }));
+    }
+    var job = null;
+    try { job = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!job || Date.now() - job.at > 15 * 60 * 1000) { sessionStorage.removeItem(KEY); return; }
+    var path = location.pathname.toLowerCase();
+    var note = function (txt) {
+      var b = document.createElement('div');
+      b.textContent = 'Trusted Tradies: ' + txt;
+      b.style.cssText = 'position:fixed;top:10px;right:10px;z-index:99999;background:#0F3D3E;color:#fff;padding:10px 14px;border-radius:4px;font:600 14px sans-serif;max-width:360px';
+      document.body.appendChild(b);
+    };
+    if (path.indexOf('login') >= 0) { note('sign in, and the CIPC search for "' + job.q + '" will run straight after.'); return; }
+    if (path.indexOf('bizprofile') < 0) {
+      // Just signed in (or landed elsewhere): carry on to the search page.
+      if (document.getElementById('btnLogoutNav')) location.href = '/bizprofile.aspx';
+      return;
+    }
+    var sel = document.getElementById('cntMain_drpSearchOptions');
+    var box = document.getElementById('cntMain_txtSearchCIPC');
+    var btn = document.getElementById('cntMain_btnSearch');
+    if (!sel || !box || !btn) return;
+    var type = /^\d{4}\/\d{5,6}\/\d{2}$/.test(job.q) ? 'EntNo' : 'EntName';
+    if (sel.value !== type) {
+      // Choosing the search type reloads the page; the search runs after the reload.
+      sel.value = type;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      return;
+    }
+    sessionStorage.removeItem(KEY);
+    box.value = job.q;
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+    setTimeout(function () { btn.click(); }, 200);
+    return;
+  }
+
   // Only acts when the link from the review page carries #tt=<name>. Normal visits are untouched.
   var m = location.hash.match(/(?:^#|&)tt=([^&]*)/);
   if (!m) return;
