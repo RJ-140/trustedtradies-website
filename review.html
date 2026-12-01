@@ -40,6 +40,12 @@ select{width:auto;min-width:130px}
 .src a span{font-weight:400;color:var(--muted);text-decoration:none;font-size:13px}
 .src .tip{font-size:13px;color:var(--muted);margin:2px 0 6px}
 .src details{margin-top:6px;font-size:13px}.src summary{cursor:pointer;color:var(--muted)}
+.ai{background:#eef5f4;border:1px solid #b9d3cf;border-radius:6px;padding:14px 16px;margin:0 0 16px}
+.ai h2{margin-bottom:4px}.ai p{font-size:14px;color:var(--muted);margin:0 0 8px;line-height:1.45}
+.ai textarea{min-height:96px}
+.ai .row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ai .ex{font-size:13px;color:var(--muted)}
+.ai .ex b{color:var(--ink);font-weight:600}
 .copied{color:var(--orange);font-size:12px;margin-left:6px}
 </style>
 </head>
@@ -107,7 +113,10 @@ function srcBlock(key){var h='<div class="src"><div class="h">Check the source</
  return h+'</div>'}
 
 var h='<header><div class="t">Review draft '+esc(P.report_no)+'<small>'+esc(P.contractor||'')+' · '+esc(P.client_name||'')+'</small></div><button class="go" id="save">Make new draft</button></header><main>';
-h+='<p class="note">Change any wording below, then press <b>Make new draft</b>. A new draft PDF arrives at hello@ in about a minute with its own Approve button. Nothing goes to the client until you approve.</p>';
+h+='<section class="ai"><h2>Tell Claude what to change</h2><p>Type or dictate the changes in your own words (on a phone, tap the microphone on the keyboard). Claude rewrites the report to match, keeps everything else the same, and sends a new draft to hello@ with a note of what it changed.</p>'
+ +'<textarea id="ai_instr" placeholder="e.g. CIDB: use BUILD A WAY CONSTRUCTION, CRS 190254, active, grades 5CE and 8GB, expires 2027-04-22. Make the CIDB rating GREEN and recheck the overall rating."></textarea>'
+ +'<div class="row2"><button class="go" id="ai_go">Rewrite with Claude</button><span class="ex">Takes about 2 minutes. Any edits you make in the boxes below are included.</span></div></section>';
+h+='<p class="note">Or change the wording yourself below, then press <b>Make new draft</b>. A new draft PDF arrives at hello@ in about a minute with its own Approve button. Nothing goes to the client until you approve.</p>';
 if(Array.isArray(P.needs_checking)&&P.needs_checking.length){h+='<section class="flag"><h2>Flagged for you to check</h2><ul>'+P.needs_checking.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></section>'}
 var seen={};
 GROUPS.forEach(function(g){
@@ -124,17 +133,22 @@ app.innerHTML=h;
 
 app.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-copy]');if(!a)return;var t=a.getAttribute('data-copy');try{navigator.clipboard.writeText(t).then(function(){if(!a.querySelector('.copied')){var c=document.createElement('span');c.className='copied';c.textContent='copied: '+t;a.appendChild(c)}})}catch(x){}});
 app.addEventListener('input',function(e){var t=e.target;if(t.previousElementSibling&&t.previousElementSibling.tagName==='LABEL')t.previousElementSibling.classList.add('changed')});
-document.getElementById('save').addEventListener('click',function(){
- var Q=JSON.parse(ORIG);
+function collect(){var Q=JSON.parse(ORIG);
  app.querySelectorAll('[data-k]').forEach(function(el){Q[el.dataset.k]=el.value});
  if(Q.src&&typeof Q.src==='object'){app.querySelectorAll('[data-src]').forEach(function(el){Q.src[el.dataset.src]=el.value.trim()})}
+ return Q}
+function send(action,extra,btn,idle){var Q=collect();
  var f=document.createElement('form');f.method='POST';f.action=HOOK;f.target='_blank';f.acceptCharset='utf-8';
- var fields={k:k,action:'edit',ref:Q.report_no,rating:Q.overall_rating,contractor:Q.contractor,client:Q.client_name,d:b64enc(JSON.stringify(Q))};
+ var fields={k:k,action:action,ref:Q.report_no,rating:Q.overall_rating,contractor:Q.contractor,client:Q.client_name,d:b64enc(JSON.stringify(Q)),s:b64enc(JSON.stringify(Q.src||null))};
+ Object.keys(extra||{}).forEach(function(n){fields[n]=extra[n]});
  Object.keys(fields).forEach(function(n){var i=document.createElement('input');i.type='hidden';i.name=n;i.value=fields[n];f.appendChild(i)});
  document.body.appendChild(f);f.submit();f.remove();
- var b=document.getElementById('save');b.textContent='Sent: check hello@ for the new draft';b.disabled=true;
- setTimeout(function(){b.textContent='Make new draft';b.disabled=false},8000);
-});
+ btn.textContent='Sent: check hello@ for the new draft';btn.disabled=true;
+ setTimeout(function(){btn.textContent=idle;btn.disabled=false},8000)}
+document.getElementById('save').addEventListener('click',function(){send('edit',null,this,'Make new draft')});
+document.getElementById('ai_go').addEventListener('click',function(){var t=document.getElementById('ai_instr').value.trim();
+ if(!t){document.getElementById('ai_instr').focus();return}
+ send('aiedit',{instruction:t},this,'Rewrite with Claude')});
 })();
 </script>
 </body>
