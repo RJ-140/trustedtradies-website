@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Trusted Tradies – register search helper
 // @namespace    https://trustedtradies.com
-// @version      1.1
-// @description  When a Trusted Tradies review link opens the NHBRC or CIDB register, fills in the contractor name and runs the search.
+// @version      1.2
+// @description  When a Trusted Tradies link (review page or checker workbench) opens the NHBRC or CIDB register, fills in the contractor and runs the search. Replaces the older 'register autofill' script.
 // @match        https://www.eservices.nhbrc.org.za/Home/CertificateVerication*
 // @match        https://portal.cidb.org.za/RegisterOfContractors/*
 // @grant        none
@@ -19,6 +19,20 @@
   try { name = decodeURIComponent(m[1].replace(/\+/g, ' ')).trim(); } catch (e) { return; }
   if (!name) return;
   history.replaceState(null, '', location.pathname + location.search); // run once only
+  // Older checker-workbench links send {"name","legal","nhbrc"} as JSON instead of a plain name.
+  var nhbrcNo = '';
+  if (name.charAt(0) === '{') {
+    try {
+      var d = JSON.parse(name);
+      nhbrcNo = String(d.nhbrc || '').trim();
+      if (/cidb\.org\.za$/.test(location.hostname)) {
+        name = '*' + String(d.name || d.legal || '').replace(/\b(pty|ltd|limited|cc|t\/a)\b\.?/ig, '').replace(/\(\s*\)/g, '').replace(/\s+/g, ' ').trim() + '*';
+      } else {
+        name = String(d.legal || d.name || '').trim();
+      }
+    } catch (e) { return; }
+    if (!name || name === '**') return;
+  }
 
   function waitFor(find, done, tries) {
     tries = tries == null ? 80 : tries;
@@ -35,10 +49,10 @@
 
   if (/nhbrc\.org\.za$/.test(location.hostname)) {
     // NHBRC builder verification: choose "Company Name", fill the name, press Search.
-    waitFor(function () { return document.querySelector('input[name="SearchType"][value="CompanyName"]'); }, function (radio) {
+    waitFor(function () { return document.querySelector('input[name="SearchType"][value="' + (nhbrcNo ? 'RegNo' : 'CompanyName') + '"]'); }, function (radio) {
       radio.click();
       waitFor(function () { return document.querySelector('input[name="CertificateNo"]'); }, function (box) {
-        setValue(box, name);
+        setValue(box, nhbrcNo || name);
         var btn = document.querySelector('[name="searchButton"], #searchButton, form button[type="submit"], form input[type="submit"]');
         setTimeout(function () { if (btn) btn.click(); else if (box.form) box.form.submit(); }, 150);
       });
