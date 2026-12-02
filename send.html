@@ -9,17 +9,29 @@
 <style>body{font-family:Arial,sans-serif;max-width:480px;margin:60px auto;padding:0 20px;color:#0F3D3E}</style>
 </head>
 <body>
-<p id="msg">Sending…</p>
+<p style="font-size:13px;color:#E8590C;font-weight:bold;letter-spacing:1px">TRUSTED TRADIES</p>
+<h2 id="msg">Sending…</h2>
+<p id="sub"></p>
 <script>
 (function(){
   // Relays findings to the report automation as a POST, so there is no URL length limit.
   // Usage: send.html#k=KEY&action=draft&d=BASE64   (the part after # never leaves this browser)
   var HOOK='https://hook.us2.make.com/n4py9u51x694hwri3jdwdvk2ahud43xx';
+  var msg=document.getElementById('msg'),sub=document.getElementById('sub');
   var p={};location.hash.slice(1).split('&').forEach(function(x){var i=x.indexOf('=');if(i>0){try{p[x.slice(0,i)]=decodeURIComponent(x.slice(i+1))}catch(e){}}});
-  if(!p.k||!p.action||!p.d){document.getElementById('msg').textContent='This link is incomplete.';return}
-  var f=document.createElement('form');f.method='POST';f.action=HOOK;f.acceptCharset='utf-8';
-  ['k','action','d','ref'].forEach(function(n){if(p[n]){var i=document.createElement('input');i.type='hidden';i.name=n;i.value=p[n];f.appendChild(i)}});
-  document.body.appendChild(f);history.replaceState(null,'',location.pathname);f.submit();
+  if(!p.k||!p.action||!p.d){msg.textContent='This link is incomplete.';return}
+  var body=new URLSearchParams();
+  ['k','action','d','ref'].forEach(function(n){if(p[n])body.append(n,p[n])});
+  history.replaceState(null,'',location.pathname);
+  function formFallback(){
+    var f=document.createElement('form');f.method='POST';f.action=HOOK;f.acceptCharset='utf-8';
+    body.forEach(function(v,n){var i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;f.appendChild(i)});
+    document.body.appendChild(f);f.submit();
+  }
+  fetch(HOOK,{method:'POST',body:body}).then(function(r){
+    if(r.ok){msg.textContent='Findings sent';sub.textContent='The draft report will arrive at hello@trustedtradies.com in about two minutes, with an Approve button. You can close this tab.'}
+    else{msg.textContent='Not sent (error '+r.status+')';sub.textContent='The report automation refused the findings. Try again in a minute.'}
+  }).catch(function(){formFallback()});
 })();
 </script>
 </body>

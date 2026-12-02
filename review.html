@@ -138,13 +138,19 @@ function collect(){var Q=JSON.parse(ORIG);
  if(Q.src&&typeof Q.src==='object'){app.querySelectorAll('[data-src]').forEach(function(el){Q.src[el.dataset.src]=el.value.trim()})}
  return Q}
 function send(action,extra,btn,idle){var Q=collect();
- var f=document.createElement('form');f.method='POST';f.action=HOOK;f.target='_blank';f.acceptCharset='utf-8';
  var fields={k:k,action:action,ref:Q.report_no,rating:Q.overall_rating,contractor:Q.contractor,client:Q.client_name,d:b64enc(JSON.stringify(Q)),s:b64enc(JSON.stringify(Q.src||null))};
  Object.keys(extra||{}).forEach(function(n){fields[n]=extra[n]});
- Object.keys(fields).forEach(function(n){var i=document.createElement('input');i.type='hidden';i.name=n;i.value=fields[n];f.appendChild(i)});
- document.body.appendChild(f);f.submit();f.remove();
- btn.textContent='Sent: check hello@ for the new draft';btn.disabled=true;
- setTimeout(function(){btn.textContent=idle;btn.disabled=false},8000)}
+ var body=new URLSearchParams();Object.keys(fields).forEach(function(n){body.append(n,fields[n])});
+ function done(t){btn.textContent=t;setTimeout(function(){btn.textContent=idle;btn.disabled=false},10000)}
+ btn.disabled=true;btn.textContent='Sending…';
+ fetch(HOOK,{method:'POST',body:body}).then(function(r){
+  done(r.ok?'Sent: the new draft arrives at hello@ in about 2 minutes':'Not sent (error '+r.status+'). Try again.')
+ }).catch(function(){
+  // Fallback: plain form post in a new tab
+  var f=document.createElement('form');f.method='POST';f.action=HOOK;f.target='_blank';f.acceptCharset='utf-8';
+  body.forEach(function(v,n){var i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;f.appendChild(i)});
+  document.body.appendChild(f);f.submit();f.remove();done('Sent: check hello@ for the new draft')
+ })}
 document.getElementById('save').addEventListener('click',function(){send('edit',null,this,'Make new draft')});
 document.getElementById('ai_go').addEventListener('click',function(){var t=document.getElementById('ai_instr').value.trim();
  if(!t){document.getElementById('ai_instr').focus();return}
