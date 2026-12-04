@@ -47,6 +47,7 @@ select{width:auto;min-width:130px}
 .ai .ex{font-size:13px;color:var(--muted)}
 .ai .ex b{color:var(--ink);font-weight:600}
 .copied{color:var(--orange);font-size:12px;margin-left:6px}
+.score{background:#0F3D3E;color:#fff;border-radius:6px;padding:12px 14px;margin:4px 0 12px;font-size:17px}.score b{font-size:22px}.score small{display:block;font-size:12px;color:#cfe0dc;margin-top:4px}
 </style>
 </head>
 <body>
@@ -66,15 +67,15 @@ if(!k||!P||!P.report_no){app.innerHTML='<div class="err"><h2>This link is incomp
 var LABEL={overall_rating:'Overall rating',overall_line:'Overall verdict (1–2 sentences)',raise_1:'Raise before signing 1',raise_2:'Raise before signing 2',raise_3:'Raise before signing 3',
 contractor:'Contractor',client_name:'Prepared for',job_type:'Job',suburb:'Suburb',reg_no:'Reg no (as given)',quote_ref:'Quote',quote_value_text:'Quote value',check_date:'Checked',
 reviews_verdict:'Reviews: how reliable',reviews_praised:'Reviews: praised',reviews_criticised:'Reviews: criticised',reviews_not_found:'Reviews: not found',reviews_meaning:'Reviews: what it means',
-price_line:'Price sense-check',assumptions:'Assumptions',questions:'Questions to ask (one per line)'};
+price_line:'Price sense-check',score_cap:'Score capped at 45 because (leave empty if not capped)',nhbrc_ask:'NHBRC: ask the contractor',cidb_ask:'CIDB: ask the contractor',cipc_ask:'CIPC: ask the contractor',trades_ask:'Trades: ask the contractor',reviews_ask:'Reviews: ask the contractor',assumptions:'Assumptions',questions:'Questions to ask (one per line)'};
 var GROUPS=[
- ['Summary',['overall_rating','overall_line','raise_1','raise_2','raise_3']],
+ ['Summary',['overall_rating','score_cap','overall_line','raise_1','raise_2','raise_3']],
  ['Report header',['contractor','client_name','job_type','suburb','reg_no','quote_ref','quote_value_text','check_date']],
- ['NHBRC',['nhbrc_rating','nhbrc_finding','nhbrc_detail']],
- ['CIDB',['cidb_rating','cidb_finding','cidb_detail']],
- ['CIPC company record',['cipc_rating','cipc_finding','cipc_detail']],
- ['Electrical, plumbing and gas',['trades_rating','trades_finding','trades_detail']],
- ['Reviews and track record',['reviews_rating','reviews_finding','reviews_verdict','reviews_praised','reviews_criticised','reviews_not_found','reviews_meaning']],
+ ['NHBRC',['nhbrc_rating','nhbrc_finding','nhbrc_detail','nhbrc_ask']],
+ ['CIDB',['cidb_rating','cidb_finding','cidb_detail','cidb_ask']],
+ ['CIPC company record',['cipc_rating','cipc_finding','cipc_detail','cipc_ask']],
+ ['Electrical, plumbing and gas',['trades_rating','trades_finding','trades_detail','trades_ask']],
+ ['Reviews and track record',['reviews_rating','reviews_finding','reviews_verdict','reviews_praised','reviews_criticised','reviews_not_found','reviews_meaning','reviews_ask']],
  ['Quote and terms',['deposit_rating','deposit_finding','scope_rating','scope_finding','terms_rating','terms_finding','price_line',
    'q_deposit_says','q_deposit_change','q_stages_says','q_stages_change','q_retention_says','q_retention_change','q_approvals_says','q_approvals_change',
    'q_provisional_says','q_provisional_change','q_variations_says','q_variations_change','q_completion_says','q_completion_change','q_cocs_says','q_cocs_change']],
@@ -124,17 +125,31 @@ GROUPS.forEach(function(g){
  if(P.package==='BACKGROUND'&&g[0]==='Quote and terms'){keys.forEach(function(x){seen[x]=1});return}
  h+='<section><h2>'+esc(g[0])+'</h2>';
  keys.forEach(function(key){seen[key]=1;var v=P[key];var id='f_'+key;
-  if(/_rating$/.test(key)){var opts=key==='overall_rating'||['nhbrc','cidb','cipc','trades','reviews'].indexOf(key.split('_')[0])>=0?['GREEN','AMBER','RED']:['GREEN','AMBER','RED','N/A'];
-   h+='<label for="'+id+'">'+esc(lab(key))+'</label><select id="'+id+'" data-k="'+key+'">'+opts.map(function(o){return '<option'+(o===v?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'}
+  if(/_rating$/.test(key)){var opts=key==='overall_rating'||['cidb','cipc','reviews'].indexOf(key.split('_')[0])>=0?['GREEN','AMBER','RED']:['GREEN','AMBER','RED','N/A'];
+   if(key==='overall_rating')h+='<div class="score" id="tt_score"></div>';h+='<label for="'+id+'">'+esc(lab(key))+'</label><select id="'+id+'" data-k="'+key+'">'+opts.map(function(o){return '<option'+(o===v?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'}
   else{h+='<label for="'+id+'">'+esc(lab(key))+'</label><textarea id="'+id+'" data-k="'+key+'" rows="'+Math.min(8,Math.max(1,Math.ceil(String(v).length/70)+(String(v).split('\n').length-1)))+'">'+esc(v)+'</textarea>'}
  });if(SRC_FOR[g[0]])h+=srcBlock(SRC_FOR[g[0]]);h+='</section>'});
 h+='</main>';
 app.innerHTML=h;
+// Trust Check score: same formula as the PDF. Overall rating follows the score.
+var W={cipc:15,nhbrc:20,cidb:10,trades:10,reviews:20,deposit:10,scope:8,terms:7};
+function score(){var e2=0,po=0;Object.keys(W).forEach(function(c){var el=document.getElementById('f_'+c+'_rating');var r=el?el.value:P[c+'_rating'];
+  if(P.package==='BACKGROUND'&&W[c]&&['deposit','scope','terms'].indexOf(c)>=0)return;
+  if(r==='GREEN'||r==='AMBER'||r==='RED'){po+=W[c];e2+=r==='GREEN'?2*W[c]:r==='AMBER'?W[c]:0}});
+ var sc=po?Math.floor((e2*100+po)/(2*po)):0;var capEl=document.getElementById('f_score_cap');var cap=capEl?capEl.value.trim():String(P.score_cap||'').trim();
+ if(cap&&sc>45)sc=45;var band=sc>=75?'GREEN':sc>=50?'AMBER':'RED';return {sc:sc,band:band,cap:cap}}
+function showScore(){var o=score(),box=document.getElementById('tt_score'),ov=document.getElementById('f_overall_rating');
+ if(box)box.innerHTML='Trust Check score <b>'+o.sc+'/100</b> · '+o.band+(o.cap?' (capped: '+esc(o.cap)+')':'')+'<small>Green earns all its points, amber half, red none; N/A is left out. 75+ green, 50–74 amber, under 50 red. The overall rating follows the score.</small>';
+ if(ov&&ov.value!==o.band){ov.value=o.band;var l=ov.previousElementSibling;if(l&&l.tagName==='LABEL')l.classList.add('changed')}}
+if(document.getElementById('f_overall_rating')){document.getElementById('f_overall_rating').disabled=true;showScore()}
+app.addEventListener('change',function(e){if(e.target.dataset&&/_rating$/.test(e.target.dataset.k||''))showScore()});
+app.addEventListener('input',function(e){if(e.target.id==='f_score_cap')showScore()});
 
 app.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-copy]');if(!a)return;var t=a.getAttribute('data-copy');try{navigator.clipboard.writeText(t).then(function(){if(!a.querySelector('.copied')){var c=document.createElement('span');c.className='copied';c.textContent='copied: '+t;a.appendChild(c)}})}catch(x){}});
 app.addEventListener('input',function(e){var t=e.target;if(t.previousElementSibling&&t.previousElementSibling.tagName==='LABEL')t.previousElementSibling.classList.add('changed')});
 function collect(){var Q=JSON.parse(ORIG);
  app.querySelectorAll('[data-k]').forEach(function(el){Q[el.dataset.k]=el.value});
+ if(document.getElementById('f_overall_rating'))Q.overall_rating=score().band;
  if(Q.src&&typeof Q.src==='object'){app.querySelectorAll('[data-src]').forEach(function(el){Q.src[el.dataset.src]=el.value.trim()})}
  return Q}
 function send(action,extra,btn,idle){var Q=collect();
