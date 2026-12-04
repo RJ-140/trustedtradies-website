@@ -28,10 +28,14 @@
     body.forEach(function(v,n){var i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;f.appendChild(i)});
     document.body.appendChild(f);f.submit();
   }
+  var settled=false;
+  function ok(){msg.textContent='Findings sent';sub.textContent='The draft report will arrive at hello@trustedtradies.com in about two minutes, with an Approve button. You can close this tab.'}
+  // Make holds the reply until the run ends, so confirm after 3 s unless an error comes back first
+  var t=setTimeout(function(){if(!settled){settled=true;ok()}},3000);
   fetch(HOOK,{method:'POST',body:body}).then(function(r){
-    if(r.ok){msg.textContent='Findings sent';sub.textContent='The draft report will arrive at hello@trustedtradies.com in about two minutes, with an Approve button. You can close this tab.'}
-    else{msg.textContent='Not sent (error '+r.status+')';sub.textContent='The report automation refused the findings. Try again in a minute.'}
-  }).catch(function(){formFallback()});
+    if(!r.ok){clearTimeout(t);settled=true;msg.textContent='Not sent (error '+r.status+')';sub.textContent='The report automation refused the findings. Try again in a minute.'}
+    else if(!settled){clearTimeout(t);settled=true;ok()}
+  }).catch(function(){if(settled)return;clearTimeout(t);settled=true;formFallback()});
 })();
 </script>
 </body>

@@ -158,9 +158,13 @@ function send(action,extra,btn,idle){var Q=collect();
  var body=new URLSearchParams();Object.keys(fields).forEach(function(n){body.append(n,fields[n])});
  function done(t){btn.textContent=t;setTimeout(function(){btn.textContent=idle;btn.disabled=false},10000)}
  btn.disabled=true;btn.textContent='Sending…';
+ var settled=false;
+ // Make holds the reply until the run ends (~1 min), so confirm after 2 s unless an error comes back first
+ var t=setTimeout(function(){if(!settled){settled=true;done('Sent: the new draft arrives at hello@ in about 2 minutes')}},2000);
  fetch(HOOK,{method:'POST',body:body}).then(function(r){
-  done(r.ok?'Sent: the new draft arrives at hello@ in about 2 minutes':'Not sent (error '+r.status+'). Try again.')
- }).catch(function(){
+  if(!r.ok){clearTimeout(t);settled=true;btn.disabled=false;btn.textContent='Not sent (error '+r.status+'). Try again.'}
+  else if(!settled){clearTimeout(t);settled=true;done('Sent: the new draft arrives at hello@ in about 2 minutes')}
+ }).catch(function(){if(settled)return;clearTimeout(t);settled=true;
   // Fallback: plain form post in a new tab
   var f=document.createElement('form');f.method='POST';f.action=HOOK;f.target='_blank';f.acceptCharset='utf-8';
   body.forEach(function(v,n){var i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;f.appendChild(i)});
