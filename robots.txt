@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /review.html
+Disallow: /send.html
+Disallow: /paid.html
+
+Sitemap: https://trustedtradies.com/sitemap.xml
