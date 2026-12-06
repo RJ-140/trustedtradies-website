@@ -37,9 +37,17 @@ th{font-family:'Barlow Condensed',sans-serif;font-size:17px;color:var(--brand);f
 .cta .btn{background:var(--hv)}
 .src{font-size:14.5px;color:var(--mute)}.src a{color:var(--mute)}
 .faq h3{font-family:'Public Sans',sans-serif;font-size:18px;color:var(--ink)}
-.cards{display:grid;gap:16px;margin-top:20px}
-.card{border:1px solid var(--line);border-radius:4px;padding:18px 20px;text-decoration:none;color:var(--ink);display:block;background:var(--card)}
-.card h2{font-size:26px;margin:0 0 6px}.card:hover{border-color:var(--brand)}
+.cards{display:grid;gap:18px;margin-top:24px}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px 22px 18px;background:var(--conc);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:4px;text-decoration:none;color:var(--ink);box-shadow:0 1px 0 var(--line);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card h2{font-size:27px;margin:0}
+.card p{margin:0;color:var(--mute)}
+.cmeta{font:12.5px/1.3 'IBM Plex Mono',ui-monospace,monospace;color:var(--mute);display:flex;gap:10px;align-items:center}
+.new{font:600 11px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--hv);padding:4px 7px;border-radius:2px}
+.go{margin-top:4px;font-weight:600;color:var(--brand)}.go span{display:inline-block;transition:transform .18s ease}
+.card:hover,.card:focus-visible{border-color:var(--brand);transform:translateY(-3px);box-shadow:0 10px 22px -12px rgba(15,61,62,.45)}
+.card:hover .go span,.card:focus-visible .go span{transform:translateX(5px)}
+.card:focus-visible{outline:3px solid var(--hv);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.card,.go span{transition:none}.card:hover,.card:focus-visible{transform:none}.card:hover .go span{transform:none}}
 footer{border-top:1px solid var(--line);padding:26px max(5vw,16px);font-size:14px;color:var(--mute)}
 footer .w{max-width:760px;margin:0 auto}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--hv);outline-offset:2px}
