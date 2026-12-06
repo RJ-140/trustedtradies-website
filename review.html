@@ -125,7 +125,7 @@ GROUPS.forEach(function(g){
  if(P.package==='BACKGROUND'&&g[0]==='Quote and terms'){keys.forEach(function(x){seen[x]=1});return}
  h+='<section><h2>'+esc(g[0])+'</h2>';
  keys.forEach(function(key){seen[key]=1;var v=P[key];var id='f_'+key;
-  if(/_rating$/.test(key)){var opts=key==='overall_rating'||['cidb','cipc','reviews'].indexOf(key.split('_')[0])>=0?['GREEN','AMBER','RED']:['GREEN','AMBER','RED','N/A'];
+  if(/_rating$/.test(key)){var opts=key==='overall_rating'||['cidb','cipc'].indexOf(key.split('_')[0])>=0?['GREEN','AMBER','RED']:['GREEN','AMBER','RED','N/A'];
    if(key==='overall_rating')h+='<div class="score" id="tt_score"></div>';h+='<label for="'+id+'">'+esc(lab(key))+'</label><select id="'+id+'" data-k="'+key+'">'+opts.map(function(o){return '<option'+(o===v?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'}
   else{h+='<label for="'+id+'">'+esc(lab(key))+'</label><textarea id="'+id+'" data-k="'+key+'" rows="'+Math.min(8,Math.max(1,Math.ceil(String(v).length/70)+(String(v).split('\n').length-1)))+'">'+esc(v)+'</textarea>'}
  });if(SRC_FOR[g[0]])h+=srcBlock(SRC_FOR[g[0]]);h+='</section>'});
