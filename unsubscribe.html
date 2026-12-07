@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Unsubscribe · Trusted Tradies</title>
+<style>body{font-family:Arial,sans-serif;max-width:480px;margin:60px auto;padding:0 20px;color:#0F3D3E;line-height:1.5}
+button{font:600 16px Arial,sans-serif;background:#0F3D3E;color:#fff;border:0;border-radius:4px;min-height:48px;padding:0 22px;cursor:pointer}
+button:focus-visible{outline:3px solid #E8590C;outline-offset:2px}</style>
+</head>
+<body>
+<p style="font-size:13px;color:#E8590C;font-weight:bold;letter-spacing:1px">TRUSTED TRADIES</p>
+<h2 id="msg">Unsubscribe</h2>
+<p id="sub"></p>
+<p><button id="go" hidden>Unsubscribe me</button></p>
+<script>
+(function(){
+  var HOOK='https://hook.us2.make.com/n4py9u51x694hwri3jdwdvk2ahud43xx',LK='L9PEn9l5d6b4Au7M1';
+  var msg=document.getElementById('msg'),sub=document.getElementById('sub'),go=document.getElementById('go');
+  var p={};location.hash.slice(1).split('&').forEach(function(x){var i=x.indexOf('=');if(i>0){try{p[x.slice(0,i)]=decodeURIComponent(x.slice(i+1))}catch(e){}}});
+  if(!p.e||!p.t){msg.textContent='This link is incomplete.';sub.textContent='Reply to any of our emails with "unsubscribe", or email hello@trustedtradies.com, and we will remove you.';return}
+  sub.textContent='Stop all checklist emails to '+p.e+'?';go.hidden=false;
+  go.addEventListener('click',function(){
+    go.disabled=true;go.textContent='Unsubscribing...';
+    var b=new URLSearchParams();b.append('k',LK);b.append('action','unsubscribe');b.append('email',p.e);b.append('t',p.t);
+    function ok(){msg.textContent='You are unsubscribed';sub.textContent='We won\'t send you any more emails. You can close this tab.';go.hidden=true}
+    fetch(HOOK,{method:'POST',body:b}).then(function(r){if(!r.ok)throw 0;ok()}).catch(function(){
+      msg.textContent='That didn\'t go through';sub.textContent='Please email hello@trustedtradies.com with "unsubscribe" and we will remove you straight away.';go.hidden=true});
+  });
+})();
+</script>
+</body>
+</html>
